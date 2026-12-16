@@ -1,0 +1,12 @@
+Title: Risks of SOL and tokens
+Date: December 2026
+
+SOL has no guaranteed price. It has lost more than 90 percent of its value before, from late 2021 to the end of 2022.
+
+A smart contract can have a bug even if it was audited. An audit lowers the risk and does not remove it.
+
+Crypto deposits are not insured like a bank account.
+
+Taxes may be due when you sell or swap tokens. The rules depend on your country.
+
+SROK cannot give financial advice. It does not know the price of anything today, and its texts end in December 2026.

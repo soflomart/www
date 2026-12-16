@@ -1,0 +1,12 @@
+Title: Scam tokens
+Date: December 2026
+
+A rug pull is when the makers of a token take the money out of it and leave the holders with nothing.
+
+A honeypot is a token that you can buy but cannot sell.
+
+A fake token copies the name and picture of a real one. The contract address is the only thing that cannot be copied.
+
+A presale that asks you to send SOL to a wallet gives you no guarantee that you get anything back.
+
+A promise of guaranteed profit is a sign of a scam. Nobody can guarantee the price of a token.

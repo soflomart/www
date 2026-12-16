@@ -1,0 +1,14 @@
+Title: NFTs
+Date: December 2026
+
+An NFT is a token of which there is only one. It can stand for a picture, a ticket or an item in a game.
+
+Metaplex is the project that made the standard for NFTs on Solana.
+
+The picture of an NFT is usually not on the chain. The token holds a link to a file that is stored somewhere else.
+
+Arweave is a network for storing files for a long time, and many NFTs on Solana keep their pictures there.
+
+Magic Eden and Tensor are markets for NFTs on Solana.
+
+A royalty is a share of each sale that goes to the artist. Not every market enforces it.

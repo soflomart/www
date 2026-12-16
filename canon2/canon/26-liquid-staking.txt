@@ -1,0 +1,12 @@
+Title: Liquid staking
+Date: December 2026
+
+Liquid staking means staking SOL and getting a token that stands for the staked SOL. The token can be traded while the SOL keeps earning rewards.
+
+A liquid staking token, or LST, is the token you get for staked SOL. Its price in SOL rises slowly as rewards come in.
+
+JitoSOL and mSOL are liquid staking tokens. JitoSOL is made by Jito and mSOL by Marinade.
+
+A stake pool is a program that spreads the SOL of many people over many validators.
+
+Liquid staking adds risk. The program can have a bug, and the token can trade below the value of the SOL behind it.

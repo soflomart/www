@@ -1,0 +1,12 @@
+Title: Compressed NFTs
+Date: December 2026
+
+A compressed NFT, or cNFT, is an NFT whose data is kept in the ledger and not in an account. Only a small fingerprint is kept in the state.
+
+State compression is the method behind it. Many items are put in a Merkle tree, and only the root of the tree is stored in an account.
+
+A Merkle tree is a way to prove that an item belongs to a large set with only a few hashes.
+
+A tree with a depth of 20 has room for 1,048,576 compressed NFTs, and one deposit pays for all of them.
+
+SROK uses a similar idea. Its data is in the ledger, and hashes prove that it is right.

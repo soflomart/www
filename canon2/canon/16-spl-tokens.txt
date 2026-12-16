@@ -1,0 +1,12 @@
+Title: SPL tokens
+Date: December 2026
+
+An SPL token is a token made with the Token Program of Solana. Most tokens on Solana are SPL tokens, from stablecoins to memecoins.
+
+A mint is the account that defines a token. It holds the supply, the number of decimals, and the two authorities. The address of the mint is what people call the contract address of a token.
+
+A token account holds the balance of one token for one owner. A wallet has a separate token account for each token it holds.
+
+An associated token account is the standard token account of a wallet for a token. Its address can be worked out from the wallet and the mint, so a sender always knows where to send.
+
+Decimals say how far a token can be divided. A token with 6 decimals can be split into a million parts. SOL itself has 9 decimals.

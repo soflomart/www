@@ -1,0 +1,12 @@
+Title: How Solana handles traffic
+Date: December 2026
+
+QUIC is the network protocol that Solana uses to receive transactions. It replaced plain UDP after the floods of 2022 and lets a validator slow down a sender that sends too much.
+
+Stake-weighted quality of service gives validators with more stake a larger share of the line to the leader. This keeps spam from crowding out everyone else.
+
+Gulf Stream is the name for sending transactions straight to the next leaders, so there is no public waiting room for them.
+
+Turbine is the way Solana spreads blocks. A block is cut into small packets, and validators pass them on in a tree.
+
+Sealevel is the name of the part of Solana that runs many transactions at the same time.

@@ -1,0 +1,16 @@
+Title: Using SROK
+Date: December 2026
+
+To use SROK, open the page, press Load SROK and wait until the model is loaded. Then type a question in English.
+
+SROK answers best when you ask one short question about Solana.
+
+The model and the first texts of SROK are stored in 18,925 transactions on Solana.
+
+SROK does not remember earlier questions. Each question starts from zero.
+
+SROK works without internet once it is loaded, because the model runs in your browser.
+
+A wrong answer from SROK is normal. Look at the source under the answer, and believe the source and not the model.
+
+This second set of texts was added to SROK after the first release. It has a manifest of its own that names the first one.

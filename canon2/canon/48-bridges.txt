@@ -1,0 +1,12 @@
+Title: Bridges
+Date: December 2026
+
+A bridge is a service that moves value from one blockchain to another. It usually locks a token on one side and makes a copy on the other.
+
+Wormhole is a bridge between Solana and many other chains.
+
+A wrapped token is the copy that a bridge makes. It is only worth something as long as the bridge holds the real one.
+
+CCTP is the way Circle moves USDC between chains. It burns USDC on one chain and makes new USDC on the other, so no copy is needed.
+
+Bridges are a favourite target of hackers, because they hold a lot of money in one place.

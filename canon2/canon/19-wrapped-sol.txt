@@ -1,0 +1,8 @@
+Title: Wrapped SOL
+Date: December 2026
+
+Wrapped SOL is SOL held in a token account, so that programs can treat it like any other token. It is also written wSOL.
+
+One wrapped SOL is always worth one SOL. Closing the token account turns it back into plain SOL.
+
+Exchanges often wrap and unwrap SOL for you inside the same transaction, so you may never see it.

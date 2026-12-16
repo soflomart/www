@@ -1,0 +1,12 @@
+Title: Commitment levels
+Date: December 2026
+
+A commitment level says how sure the network is about a block.
+
+Processed means that one node has seen the block. The block can still be dropped.
+
+Finalized means that the block can no longer be changed. Validators with at least 80 percent of the stake certify it in one round, or with 60 percent in two rounds.
+
+Confirmed means the same as finalized since the Alpenglow upgrade of October 2026. Before that it meant that two thirds of the stake had voted.
+
+Finality is the moment when a block can no longer be changed. It takes about 150 milliseconds since the Alpenglow upgrade, and took about 13 seconds before it.

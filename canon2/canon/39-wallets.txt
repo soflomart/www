@@ -1,0 +1,14 @@
+Title: Wallets
+Date: December 2026
+
+A crypto wallet keeps your private keys and signs transactions. The coins are on the blockchain and not in the wallet.
+
+A seed phrase is a list of 12 or 24 words from which all the keys of a wallet can be made. Whoever has the seed phrase has the wallet.
+
+A private key is the secret number that signs for one address. A public key is the address itself and is safe to share.
+
+Phantom, Solflare and Backpack are wallets for Solana.
+
+A hardware wallet is a small device that keeps the key away from the internet. Ledger makes hardware wallets that work with Solana.
+
+A lost seed phrase cannot be recovered. No company can reset it for you.

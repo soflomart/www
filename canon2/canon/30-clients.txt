@@ -1,0 +1,14 @@
+Title: Validator clients
+Date: December 2026
+
+A validator client is the software that a validator runs. Several clients make the network safer, because a bug in one of them does not stop the others.
+
+Agave is the main validator client of Solana. It is written in Rust and maintained by Anza, a company that was formed from Solana Labs in 2024.
+
+Jito-Solana is a version of Agave that adds bundles and tips.
+
+Firedancer is a validator client written from scratch in C by Jump Crypto. It went live on mainnet in December 2025.
+
+Frankendancer is a mix of the two: the network part of Firedancer with the rest of Agave.
+
+Most of the stake still ran Agave or a version of it in the autumn of 2026.

@@ -1,0 +1,10 @@
+Title: Oracles
+Date: December 2026
+
+An oracle is a service that brings data from outside, such as prices, into a blockchain. Programs cannot look up a price by themselves.
+
+Pyth is an oracle network that started on Solana and publishes prices from trading firms and exchanges.
+
+Switchboard is another oracle network on Solana.
+
+A wrong price can empty a lending protocol. This is why programs check how old a price is and how sure the oracle is of it.

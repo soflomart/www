@@ -1,0 +1,12 @@
+Title: Governance and SIMDs
+Date: December 2026
+
+A SIMD is a Solana Improvement Document. It describes a change to the network, and anyone can write one.
+
+Large changes can be put to a vote of validators, weighted by stake.
+
+SIMD-0228 was a plan to tie inflation to the share of staked SOL. It failed to reach two thirds of the votes in March 2025.
+
+SIMD-0326 is the proposal for Alpenglow. Validators approved it in September 2025.
+
+A feature gate is a switch in the software. New rules are shipped switched off and turned on at the start of an epoch, when enough validators are ready.

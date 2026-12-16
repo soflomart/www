@@ -1,0 +1,10 @@
+Title: Reading the chain
+Date: December 2026
+
+A block explorer is a website that shows transactions, accounts and blocks. Solana Explorer, Solscan and Orb are explorers for Solana.
+
+To check a payment, paste its signature into an explorer. It shows the sender, the receiver, the amount and whether it worked.
+
+To check a token, paste its mint address into an explorer. Look at the supply, the authorities and the largest holders.
+
+Everything on Solana is public. Anyone who knows your address can see its balance and its history.

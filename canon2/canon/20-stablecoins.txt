@@ -1,0 +1,10 @@
+Title: Stablecoins
+Date: December 2026
+
+A stablecoin is a token that is meant to keep the value of a currency such as the US dollar.
+
+USDC is a stablecoin issued by Circle. It is issued directly on Solana and not only bridged from another chain.
+
+USDT is a stablecoin issued by Tether. It also exists on Solana.
+
+A stablecoin is only as safe as its issuer and its reserves. In March 2023 USDC fell below one dollar for a few days, because part of its reserves was in a bank that failed.

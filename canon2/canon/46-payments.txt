@@ -1,0 +1,12 @@
+Title: Payments
+Date: December 2026
+
+A payment on Solana costs a fraction of a cent and arrives within seconds.
+
+Solana Pay is an open standard for payments with a QR code or a link. It was released in 2022.
+
+A payment to a new token account costs more, because the deposit for that account must be paid once.
+
+A payment cannot be reversed. If you send to a wrong address, only the owner of that address can send it back.
+
+Solana Actions and blinks let a website or a post carry a button that prepares a transaction. They came out in June 2024.

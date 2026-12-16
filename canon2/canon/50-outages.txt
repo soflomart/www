@@ -1,0 +1,14 @@
+Title: Outages
+Date: December 2026
+
+An outage is a time when the network makes no blocks. Solana had about seven of them from December 2020 to February 2024.
+
+The outage of 14 September 2021 lasted about 17 hours. Bots flooded the network during a token sale.
+
+The outage of 25 February 2023 lasted about 19 hours. A very large block got stuck in the system that spreads blocks.
+
+The last full outage was on 6 February 2024 and lasted about 5 hours. A bug in the software sent validators into an endless loop.
+
+Solana had no full outage from February 2024 to the autumn of 2026.
+
+Funds are not lost in an outage. The chain stops, the validators restart it together, and it goes on from the last good block.

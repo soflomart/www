@@ -1,0 +1,14 @@
+Title: Large hacks on Solana
+Date: December 2026
+
+The Wormhole hack happened on 2 February 2022. A bug let the attacker make 120,000 wrapped ether from nothing, worth about 326 million dollars. Jump Crypto replaced the money.
+
+The Slope hack happened on 2 August 2022. A mobile wallet called Slope had leaked private keys, and 9,231 wallets lost about 4 million dollars.
+
+The Mango Markets attack happened on 11 October 2022. A trader pushed up the price of the MNGO token and borrowed more than 110 million dollars against it.
+
+The web3.js attack happened in December 2024. Two versions of a popular code library were changed to steal private keys.
+
+The Drift hack happened on 1 April 2026 and cost about 285 million dollars. The attackers got two members of its security council to sign harmful transactions in advance.
+
+None of these hacks broke Solana itself. They hit programs, wallets and people.

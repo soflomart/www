@@ -1,0 +1,14 @@
+Title: Staying safe
+Date: December 2026
+
+To keep a wallet safe, never share your seed phrase or your private key. No real support team will ever ask for them.
+
+A drainer is a website that tricks you into signing a transaction that takes your tokens. Read what your wallet shows before you sign.
+
+A phishing site is a copy of a real website made to steal from you. Type the address yourself or use a bookmark.
+
+Address poisoning is a trick where a scammer sends you a tiny amount from an address that looks like one you know. Never copy an address from your history without checking all of it.
+
+Use a separate wallet with little money for new apps, and keep your savings in another one.
+
+An unknown token or NFT in your wallet may be bait. Do not visit the website it names.

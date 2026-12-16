@@ -1,0 +1,10 @@
+Title: Why a transaction fails
+Date: December 2026
+
+A failed transaction is one that got into a block but stopped with an error. It changes nothing, but the fee is paid.
+
+A dropped transaction is one that never got into a block. No fee is paid for it.
+
+A transaction fails when the price moved more than the slippage tolerance, when the wallet has too little SOL, or when it ran out of compute units.
+
+If a transaction does not show up after a minute, its blockhash has expired and it can no longer land. It is safe to send it again.

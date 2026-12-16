@@ -52,18 +52,38 @@ async function fromChain() {
   return out;
 }
 
+// The second set of texts. Each file is one piece, with its own hash.
+async function extra(chained) {
+  const list = rel.more || [], out = new Array(list.length), take = async (f, i) => {
+    const r = await fetch('/files/' + f.name);
+    if (!r.ok) throw new Error(f.name + ' did not load (' + r.status + ')');
+    const b = new Uint8Array(await r.arrayBuffer());
+    if (await sha256(b) !== f.sha256) throw new Error(f.name + ' does not match its SHA-256. Nothing was run. Reload the page to try again.');
+    count(b.length); out[i] = { name: f.name, text: new TextDecoder().decode(b) };
+  };
+  if (chained) {
+    const url = $('rpc').value.trim(), rpc = new Rpc(url, url === RPC[chain.cluster] ? { rps: 3.8, width: 4 } : { rps: 45, width: 16 });
+    for (const [i, f] of list.entries()) {
+      const p = await readPiece(rpc, f.id, { sha256: f.sha256, bytes: f.bytes });
+      count(f.bytes); out[i] = { name: f.name, text: new TextDecoder().decode(p.bytes) };
+    }
+  } else for (let i = 0; i < list.length; i += 8) await Promise.all(list.slice(i, i + 8).map((f, k) => take(f, i + k)));
+  return out;
+}
+
 async function load(chained) {
   fail(''); got = 0;
-  want = need().reduce((s, f) => s + f.bytes, 0);
+  want = [...need(), ...(rel.more || [])].reduce((s, f) => s + f.bytes, 0);
   $('gate').hidden = true; $('load').hidden = false;
   $('lstate').textContent = 'Loading and checking'; count(0);
   try {
     let files = {};
     if (chained) files = await fromChain();
     else for (const f of need()) files[f.name] = await fromSite(f);
+    const second = await extra(chained);
     $('lcount').textContent = 'Every piece matches its hash';
     const texts = Object.keys(files).filter((n) => n.startsWith('canon/')).map((n) => ({ name: n, text: new TextDecoder().decode(files[n]) }));
-    canon = new Canon(texts);
+    canon = new Canon([...texts, ...second]);
     const wasm = new Uint8Array(await (await fetch('/srok.wasm')).arrayBuffer());
     worker = new Worker('/worker.js');
     worker.onerror = () => fail('The model stopped. Reload the page to start it again.');
@@ -132,6 +152,7 @@ try {
   $('fast').disabled = false;
   if (chain && chain.manifest) {
     for (const f of rel.files) if (f.group === 'canon') home[f.name] = chain.ids[f.pieces[0]];
+    for (const f of rel.more || []) home[f.name] = f.id;
     const tx = need().reduce((s, f) => s + Math.ceil(f.bytes / 3894) + f.pieces.length, 0);
     $('slow').disabled = false; $('rpcbox').hidden = false; const own = chain.cluster === 'mainnet' && !chain.rpc;
     $('rpc').value = own ? '' : RPC[chain.cluster]; $('rpc').placeholder = 'https://';

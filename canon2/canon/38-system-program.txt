@@ -1,0 +1,10 @@
+Title: Built-in programs
+Date: December 2026
+
+The System Program is the program that creates accounts and moves SOL between wallets.
+
+The Stake Program is the program that looks after SOL given to validators.
+
+The Compute Budget Program is the program that set compute limits and priority fees in older transactions. Version 1 transactions hold these settings themselves.
+
+The Memo Program is a program that writes a short note into a transaction. Exchanges use memos to know whose deposit it is.

@@ -1,0 +1,10 @@
+Title: Mint and freeze authority
+Date: December 2026
+
+The mint authority is the key that can create more of a token. If it is given up, the supply can never grow again.
+
+The freeze authority is the key that can freeze a token account, so its owner cannot move the tokens. Stablecoin issuers often keep it to obey the law.
+
+A token with an active mint authority can be diluted at any time. Check both authorities before you trust a token.
+
+An authority that has been given up is gone for good. Nobody can take it back, not even the person who made the token.

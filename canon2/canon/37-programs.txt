@@ -1,0 +1,14 @@
+Title: Programs in depth
+Date: December 2026
+
+A program on Solana is usually written in Rust and compiled for a small virtual machine called SBF.
+
+Anchor is the most used framework for writing Solana programs. It checks accounts and saves a lot of code.
+
+An IDL is a file that describes the instructions of a program, so that apps know how to call it.
+
+A cross-program invocation, or CPI, is a call from one program to another inside the same transaction.
+
+An upgrade authority is the key that can change a program after it is deployed. If it is given up, the program can never change.
+
+A verified build is proof that the code on the chain was made from the source code that is public.

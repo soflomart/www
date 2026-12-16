@@ -1,0 +1,12 @@
+Title: Solana funds
+Date: December 2026
+
+A spot Solana ETF is a fund that holds SOL and trades on a stock exchange.
+
+The first spot Solana ETF in the United States was BSOL by Bitwise. It began to trade on 28 October 2025.
+
+Canada had spot Solana funds earlier, from April 2025.
+
+A staking ETF is a fund that also stakes its SOL and adds the rewards to the fund, less its fees.
+
+Owning a fund is not the same as owning SOL. You cannot send it, stake it yourself or use it in an app.

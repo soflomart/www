@@ -152,3 +152,6 @@ input[type=range]{accent-color:var(--teal);width:100%}
   .scroll{padding:0 12px}.all td,.all th{padding-right:16px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.topics{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics a{display:block;padding:6px 12px;border:1px solid rgba(153,69,255,.45);text-decoration:none}
+.topics a:hover{border-color:#00fcd9}

@@ -1,0 +1,12 @@
+Title: MEV and Jito
+Date: December 2026
+
+MEV is the profit that can be made by choosing the order of transactions in a block. The letters stand for maximal extractable value.
+
+A sandwich attack is a way to take money from a trader. A bot buys just before the trade, lets the trade push the price up, and sells right after it.
+
+Jito is a company that makes a version of the Solana validator software. It lets traders send bundles and pay a tip.
+
+A bundle is a group of transactions that land together in order, or not at all.
+
+A tip is a payment of SOL that gets a bundle included. Most of it goes to the validator and its stakers.

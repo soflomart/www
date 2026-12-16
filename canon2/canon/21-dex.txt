@@ -1,0 +1,14 @@
+Title: Decentralized exchanges
+Date: December 2026
+
+A decentralized exchange, or DEX, is a program that lets people trade tokens without giving them to a company.
+
+An automated market maker, or AMM, is an exchange that trades against a pool of tokens and sets the price with a formula.
+
+An order book is a list of offers to buy and sell. Some exchanges on Solana keep their order books on the chain, because fees are low.
+
+A liquidity pool is a pair of tokens that people lock up so that others can trade against it. They earn a share of the fees.
+
+Raydium, Orca and Meteora are decentralized exchanges on Solana.
+
+An aggregator is a service that compares many exchanges and splits a trade to get a better price. Jupiter is the best known aggregator on Solana.

@@ -1,0 +1,10 @@
+Title: Slippage and price impact
+Date: December 2026
+
+Slippage is the difference between the price you expect and the price you get. It happens when the price moves before your trade lands.
+
+Slippage tolerance is the worst price you accept. If the price is worse than that, the trade fails and only the fee is lost.
+
+Price impact is the change in price that your own trade causes. It is large when the pool is small.
+
+A high slippage tolerance makes it easy for bots to give you a bad price. Keep it as low as the trade allows.

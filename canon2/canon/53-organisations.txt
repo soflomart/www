@@ -1,0 +1,12 @@
+Title: Who builds Solana
+Date: December 2026
+
+Solana Labs is the company that built the first version of Solana.
+
+The Solana Foundation is a non-profit organisation in Switzerland that supports the network.
+
+Anza is the company that maintains Agave, the main validator client.
+
+Breakpoint is the yearly conference of the Solana community.
+
+Nobody owns Solana. Validators choose which software to run, and a change only happens if enough of them accept it.

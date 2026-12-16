@@ -1,0 +1,12 @@
+Title: Validators
+Date: December 2026
+
+A validator is a computer that checks transactions, votes on blocks and takes its turn to make them.
+
+A validator needs fast hardware: a processor with many fast cores, hundreds of gigabytes of memory, fast disks and a strong internet connection.
+
+The number of blocks a validator makes depends on how much SOL is staked with it.
+
+A validator earns commission on staking rewards, the fees of the blocks it makes, and tips.
+
+A block needs votes from most of the stake to become final. If too much stake goes offline at once, the network stops until it is back.

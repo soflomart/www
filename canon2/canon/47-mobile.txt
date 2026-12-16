@@ -1,0 +1,10 @@
+Title: Solana Mobile
+Date: December 2026
+
+Solana Mobile is a company that makes Android phones with a built-in safe place for keys.
+
+Saga is the first phone of Solana Mobile. It came out in 2023.
+
+Seeker is the second phone of Solana Mobile. It began to ship in August 2025.
+
+The Seed Vault is the part of these phones that keeps the keys and signs transactions.

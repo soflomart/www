@@ -1,0 +1,12 @@
+Title: Compute units
+Date: December 2026
+
+A compute unit, or CU, is the measure of work on Solana. Every step of a program costs some compute units.
+
+A transaction can use at most 1.4 million compute units.
+
+A block can hold at most 100 million compute units since 29 July 2026. Before that the limit was 60 million.
+
+One account can be written with at most 12 million compute units in a block. This keeps one busy program from filling the whole block.
+
+A transaction that runs out of compute units fails, and its fee is still paid.

@@ -1,0 +1,16 @@
+Title: Token-2022
+Date: December 2026
+
+Token-2022 is the newer token program of Solana. It is also called the Token Extensions Program. It does all that the first Token Program does and adds optional features.
+
+A token extension is an optional feature of a Token-2022 token. Most extensions must be chosen when the mint is created and cannot be added later.
+
+A transfer fee is an extension that takes a small part of every transfer.
+
+A transfer hook is an extension that runs a program on every transfer.
+
+A confidential transfer is an extension that hides the amount of a transfer with encryption.
+
+A non-transferable token is a token that cannot be moved from the account it was minted to. It is also called a soulbound token.
+
+A permanent delegate is an extension that lets one key move or burn the tokens of every holder. Be careful with tokens that have it.

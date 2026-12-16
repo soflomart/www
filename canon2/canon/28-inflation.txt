@@ -1,0 +1,12 @@
+Title: Inflation and supply
+Date: December 2026
+
+Inflation on Solana is the new SOL made each epoch to pay the stakers and validators.
+
+The inflation rate started at 8 percent a year in 2021 and was set to fall by 15 percent each year until it reaches 1.5 percent. In December 2026 it was between 3 and 4 percent.
+
+SIMD-0550 doubles the yearly cut in inflation to 30 percent. A vote approved it in August 2026. The long-term rate stays 1.5 percent.
+
+SOL has no fixed maximum supply. New SOL is made by inflation, and some SOL is destroyed, because half of every base fee is burned.
+
+People who do not stake are slowly diluted, because the new SOL goes to those who do.

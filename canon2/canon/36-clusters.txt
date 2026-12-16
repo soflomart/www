@@ -1,0 +1,12 @@
+Title: Mainnet, devnet and testnet
+Date: December 2026
+
+Mainnet is the real Solana network, where SOL has value. Its full name was mainnet beta.
+
+Devnet is a test network for people who build apps. Its SOL is free and worth nothing.
+
+Testnet is a network where validators try new versions of their software.
+
+A faucet is a website that gives out free test SOL for devnet.
+
+An address is the same on every network, but its balance is not. Tokens on devnet cannot be moved to mainnet.

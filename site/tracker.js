@@ -140,6 +140,12 @@ try {
   $('f-bytes').firstChild.textContent = num(total_bytes) + ' bytes'; $('f-tx').textContent = `in ${chain && chain.manifest ? '' : 'about '}${num(chain && chain.transactions || rel.transactions)} transactions`;
   pieces(last);
   table();
+  if (rel.more && chain) {
+    const c2 = await (await fetch('/chain2.json', { cache: 'no-cache' })).json();
+    $('s-say').append(`SROK looks things up in these ${num(rel.more.length)} texts too. They went to Solana after the first release, in ${num(c2.transactions)} transactions with `, link(explorer('tx', c2.manifest, c2.cluster), 'a manifest of their own'), '. Pick one to see its transaction.');
+    $('topics').append(...rel.more.map((f) => el('li', '', link(explorer('tx', f.id, c2.cluster), f.title))));
+    $('second').hidden = false;
+  }
   if (chain) {
     rpc = reader(chain);
     if (chain.manifest) { for (const [n, id] of Object.entries(chain.ids)) if (isSig(id)) land(+n, id); land(rel.pieces.length, chain.manifest); }

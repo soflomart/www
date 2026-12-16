@@ -1,0 +1,16 @@
+Title: The history of Solana
+Date: December 2026
+
+Solana was founded by Anatoly Yakovenko, Greg Fitzgerald, Raj Gokal and others. Yakovenko had worked at Qualcomm.
+
+The white paper of Solana came out in November 2017. The first code was published in February 2018.
+
+The project was first called Loom. It was renamed in 2018 because another project had that name. Solana comes from Solana Beach, a town in California where some of the founders lived and surfed.
+
+The mainnet of Solana started on 16 March 2020, in the week when markets crashed because of the pandemic.
+
+SOL reached about 260 dollars in November 2021 and fell below 10 dollars at the end of 2022, after the exchange FTX collapsed.
+
+FTX and its founder Sam Bankman-Fried were large backers of Solana. Many people expected Solana to fail with them, but its developers stayed.
+
+SOL set a new record of about 294 dollars in January 2025.

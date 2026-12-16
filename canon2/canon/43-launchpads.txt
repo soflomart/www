@@ -1,0 +1,12 @@
+Title: Token launchpads
+Date: December 2026
+
+A launchpad is a website where anyone can create a token and start trading it at once.
+
+Pump.fun is a launchpad on Solana that opened in January 2024. Its tokens first trade on a bonding curve.
+
+A bonding curve is a formula that raises the price as more tokens are bought and lowers it as they are sold.
+
+Graduation is when a token has sold enough on its bonding curve and moves to an ordinary exchange pool.
+
+A creator fee is a small part of each trade that goes to the person who made the token.

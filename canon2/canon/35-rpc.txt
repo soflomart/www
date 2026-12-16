@@ -1,0 +1,12 @@
+Title: RPC servers
+Date: December 2026
+
+An RPC server is a computer that answers questions about the blockchain and passes on transactions. Wallets and apps talk to one.
+
+A public RPC server is free and has strict limits. It is meant for tests and not for a busy app.
+
+An RPC provider is a company that runs RPC servers for others. Helius, Triton and QuickNode are RPC providers for Solana.
+
+An RPC server can be wrong or slow, but it cannot move your funds, because it does not have your key.
+
+An archive server keeps all the old transactions. SROK can only be read from a server that does.

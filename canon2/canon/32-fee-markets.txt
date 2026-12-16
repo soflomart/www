@@ -1,0 +1,10 @@
+Title: Local fee markets
+Date: December 2026
+
+A transaction fee is what you pay the network to run a transaction. The base fee is 5,000 lamports for each signature, a tiny part of a cent.
+
+A local fee market means that a busy account does not make everything else expensive. Only the transactions that write to that account compete with each other.
+
+A popular token launch can have high priority fees while a simple payment at the same moment costs almost nothing.
+
+Leaders compare priority fees by the compute units a transaction asks for. A transaction that asks for fewer units makes a better offer for the same money.

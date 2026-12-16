@@ -1,0 +1,12 @@
+Title: Solana, Bitcoin and Ethereum
+Date: December 2026
+
+Bitcoin is the first blockchain. It started in January 2009, makes a block about every ten minutes and is mostly used to hold and move value.
+
+Ethereum is the blockchain that made smart contracts popular. It started in July 2015 and moves much of its traffic to second layers.
+
+The difference between Solana and Ethereum is that Solana puts everything on one fast layer, while Ethereum moves much of its traffic to others. In return Solana needs stronger computers.
+
+Bitcoin uses proof of work, where miners spend electricity. Solana and Ethereum use proof of stake, where validators lock up coins.
+
+A Solana block comes about every 200 milliseconds, an Ethereum block every 12 seconds and a Bitcoin block about every 10 minutes.

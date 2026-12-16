@@ -1,0 +1,10 @@
+Title: Lending and borrowing
+Date: December 2026
+
+A lending protocol is a program where people deposit tokens to earn interest and others borrow them.
+
+Collateral is what a borrower locks up to get a loan. On most protocols the collateral must be worth more than the loan.
+
+A liquidation is the forced sale of a borrower's collateral. It happens when the collateral falls too close to the value of the loan.
+
+Kamino and Save are lending protocols on Solana. Save was called Solend until 2024.

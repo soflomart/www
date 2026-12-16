@@ -1,0 +1,16 @@
+Title: AI models
+Date: December 2026
+
+A language model is a program that writes text by guessing the next word again and again. It learned this from a large amount of text.
+
+A weight is one of the numbers a model has learned. SROK has about 134 million of them.
+
+A token in a language model is a piece of a word. It has nothing to do with a token on a blockchain.
+
+Quantization means storing the weights with fewer bits. It makes a model smaller and a little less exact.
+
+A hallucination is a wrong answer that sounds right. Small models do this often.
+
+An open model is a model whose weights anyone can download and run.
+
+A small model like SROK runs on a phone or a laptop. A large model needs a data centre.

@@ -1,0 +1,14 @@
+Title: Staking SOL
+Date: December 2026
+
+Staking is a way to earn rewards with SOL. You stake your SOL with a validator to help secure the network, and the staked SOL stays yours.
+
+A stake account is an account that holds SOL given to a validator. It names the validator and the keys that may change or withdraw it.
+
+New stake becomes active at the start of the next epoch. Unstaked SOL can be withdrawn after the epoch ends. If very much stake moves at once, it can take several epochs.
+
+Commission is the part of the rewards that a validator keeps.
+
+Slashing means taking away stake as a punishment. Solana has no automatic slashing in its protocol as of December 2026. A bad validator costs you rewards, not stake.
+
+The staking yield was a little above 5 percent a year in the middle of 2026. It falls as inflation falls.

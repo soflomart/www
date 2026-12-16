@@ -1,0 +1,8 @@
+Title: Rent
+Date: December 2026
+
+An account takes up memory on every validator, so it must hold a deposit, which Solana calls rent. The deposit grows with the size of the account. It is not spent: when the account is closed, the deposit comes back.
+
+In 2026 Solana began to lower the deposit by 90 percent in five steps, under the proposal SIMD-0437. The rate went from 6,960 lamports for each byte down to 2,575 in December 2026. The final goal is 696 lamports for each byte.
+
+Data inside a transaction needs no deposit, because it is part of the history of the chain and not part of the state.

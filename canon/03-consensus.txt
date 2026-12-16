@@ -1,0 +1,10 @@
+Title: Consensus and Alpenglow
+Date: December 2026
+
+Consensus is how validators agree on one history. Solana is a proof of stake network: the weight of a validator's vote depends on how much SOL is staked with it.
+
+Until October 2026 Solana voted with TowerBFT, a system built on top of Proof of History. Each vote was itself a transaction, and full finality took about 12.8 seconds.
+
+Alpenglow replaced TowerBFT on mainnet on 21 October 2026. Its voting part is called Votor. Validators send votes directly to each other and join them into certificates, and a block can become final after one or two rounds of votes. The goal is finality in about 150 milliseconds.
+
+A second part of Alpenglow, called Rotor, is a new way to spread blocks. It was not part of the October 2026 upgrade.

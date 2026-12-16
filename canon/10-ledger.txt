@@ -1,0 +1,8 @@
+Title: The ledger and archives
+Date: December 2026
+
+The state of Solana is what every account holds right now. The ledger is the full list of blocks and transactions that led to it.
+
+A validator must have the state. It does not have to keep the whole ledger, because the ledger grows very fast. Most validators delete old blocks. Archive nodes and block explorers keep the full history.
+
+This matters for SROK. Its bytes are in the ledger, not in the state. Programs on Solana cannot read them, and a reader must ask a server that keeps old transactions. As long as one archive has the transactions, anyone can rebuild the model and check every byte.

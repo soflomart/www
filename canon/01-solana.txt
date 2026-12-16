@@ -1,0 +1,10 @@
+Title: What Solana is
+Date: December 2026
+
+Solana is a public blockchain. Anyone can read it, anyone can send it a transaction, and many independent computers, called validators, keep the same record of it.
+
+Solana went live in March 2020. Its design puts everything on one chain with one shared state. There are no separate shards and no need for a second layer to make it fast.
+
+The native coin of Solana is SOL. One SOL is divided into one billion lamports. The lamport is named after the computer scientist Leslie Lamport. SOL pays transaction fees, and it can be staked to help secure the network.
+
+Programs on Solana are what other chains call smart contracts. A program is code stored on the chain that anyone can call.

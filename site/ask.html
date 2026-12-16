@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SROK">
+<meta property="og:image" content="@@SITE@@/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ask SROK</title>
+<meta name="description" content="Load a language model from Solana and talk to it. It runs in your browser and your questions stay on your device.">
+<meta property="og:title" content="Ask SROK">
+<meta property="og:description" content="Load a language model from Solana and talk to it. It runs in your browser and your questions stay on your device.">
+</head>
+<body>
+<header class="wrap top">
+  <a href="/"><img src="/logo.svg" alt="SROK" width="168" height="36"></a>
+  <nav><a href="/">Tracker</a><a href="/ask" aria-current="page">Ask SROK</a></nav>
+  <div class="net" id="net" role="status"></div>
+</header>
+<main class="wrap ask">
+  <section id="gate" style="display:grid;gap:18px">
+    <h1>Load the model, then ask it anything</h1>
+    <p class="lead">The download is 72 MB and stays in this browser. Your questions never leave your device.</p>
+    <div class="ways">
+      <div class="way"><button class="btn" id="fast" disabled>Load SROK</button><span>From this site's copy. Every piece is checked against its SHA-256 before it is used.</span></div>
+      <div class="way"><button class="btn quiet" id="slow" disabled>Load from Solana</button><span id="slowtext">This opens once the last piece is on chain.</span></div>
+      <label class="rpc" id="rpcbox" hidden>Solana RPC server<input type="url" id="rpc" spellcheck="false" autocomplete="off"></label>
+    </div>
+  </section>
+  <section class="slab small" id="load" hidden>
+    <div class="slabhead"><strong id="lcount" role="status"></strong><span id="lstate"></span></div>
+    <ul class="cells" id="cells"></ul>
+  </section>
+  <section id="room" hidden style="display:grid;gap:18px">
+    <form class="q" id="form"><input type="text" id="q" maxlength="400" autocomplete="off" placeholder="Ask in English" aria-label="Your question"><button class="btn" id="go">Ask</button></form>
+    <div class="tips" id="tips"></div>
+    <details><summary>Settings</summary><div class="sets">
+      <label>Temperature <output id="o-temp"></output><input type="range" id="temp" min="0" max="1.2" step="0.1" value="0.3"></label>
+      <label>Repeat penalty <output id="o-pen"></output><input type="range" id="pen" min="1" max="1.5" step="0.05" value="1.1"></label>
+      <label>Longest answer, in tokens <output id="o-len"></output><input type="range" id="len" min="20" max="300" step="10" value="140"></label>
+      <label>Seed<input type="number" id="seed" min="0" max="4294967295" value="42"></label>
+      <label style="grid-template-columns:auto 1fr;align-items:center;gap:10px"><input type="checkbox" id="look" checked style="accent-color:#00fcd9;width:18px;height:18px">Look things up in the texts</label>
+    </div></details>
+  </section>
+  <p class="err" id="err" role="alert" hidden></p>
+  <section class="talk" id="talk" aria-live="off"></section>
+</main>
+<footer class="wrap"><p>SROK runs SmolLM2-135M-Instruct by Hugging Face. It is a very small model and it makes things up. Do not rely on its answers.</p></footer>
+<script type="module" src="/ask.js"></script>
+</body>
+</html>

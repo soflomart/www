@@ -1,0 +1,128 @@
+SROK SPEC, VERSION 1
+====================
+
+SROK is a set of Solana transactions that hold a small language model, its
+tokenizer, a runner, a set of short texts and the tools that put it there.
+This file tells you how to find and read every part. Numbers are
+little-endian.
+
+
+1. FINDING THE PARTS
+
+A frame is the data of one instruction to the Noop program
+noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV, in a version 1 transaction
+(SIMD-0385):
+
+    bytes 0-3    "SROK"
+    byte  4      1, the version
+    byte  5      kind: 0 for data, 1 for an index
+    bytes 6-7    uint16 piece, its number in the release
+    bytes 8-9    uint16 part (0 in an index)
+    bytes 10-11  uint16 parts, how many data frames the piece has
+    then the body
+
+The body of a data frame is the next bytes of the piece, 3,894 at most. The
+body of an index is
+
+    bytes 0-3    uint32 size of the piece in bytes
+    bytes 4-35   SHA-256 of the piece
+    then parts signatures of 64 bytes, one for each data frame in order
+
+A piece has at most 59 parts, so at most 229,746 bytes. The signature of the
+transaction that holds its index is the piece's id.
+
+An index transaction also names the release address as a read-only account, so
+getSignaturesForAddress lists all the indexes of a release. Anyone can name
+that address. Count an index only if the publisher paid for it and its hash is
+in the release. The release address is the SHA-256 of "SROK release" followed
+by the publisher's 32-byte address and the 32-byte hash of model.srkw.
+
+The manifest is a piece that holds JSON. "files" lists every file with its
+name, group, bytes, sha256 and its pieces in order, each with id, bytes and
+sha256. To read a file: get each index, get each part, join them, check the
+SHA-256 of each piece, join the pieces, check the SHA-256 of the file.
+
+Transactions are in the ledger, not in the state. Use an RPC server that keeps
+old blocks.
+
+
+2. TOKENIZER (tokenizer.srkt)
+
+    "SRKT", uint32 version = 1, uint32 N tokens, uint32 M merges
+    N times:  uint8 special, uint8 length, the token's bytes
+    M times:  uint16 left, uint16 right, uint16 result
+
+Cut the text into words: take the first rule that fits at each place.
+
+    's 't 're 've 'm 'll 'd
+    one number character (Unicode N)
+    an optional space, then letters (Unicode L)
+    an optional space, then characters that are no letter, number or space
+    white space; if a letter or a sign follows, leave the last one for it
+
+Turn each word into single-byte tokens. Join the neighbours whose merge comes
+first in the list, the leftmost if there are two, until none can be joined.
+
+
+3. WEIGHTS (model.srkw)
+
+    "SRKW", uint32 version = 1, uint32 D width, F feed-forward width,
+    L layers, H heads, K key-value heads, V vocabulary, T longest context,
+    float32 norm_eps, float32 rope_theta
+
+    embedding     matrix [V, D]
+    each layer:   attn_norm float32[D], wq [D, D], wk [K*E, D], wv [K*E, D],
+                  wo [D, D], ffn_norm float32[D], gate [F, D], down [D, F],
+                  up [F, D]
+    final_norm    float32[D]
+
+with E = D / H. A matrix is
+
+    uint32 rows, uint32 cols, uint32 group
+    coded run of rows*cols/group values: e
+    coded run of rows*cols/group values: z
+    coded run of rows*cols values: q, row by row
+
+and its weight i, in group g, is (q[i] + z[g]/4) * 2^(e[g]/16). A coded run is
+
+    int32 base, uint16 S symbols, uint16 only
+    S bytes: the code length of each symbol, 0 if it is not used, 15 at most
+    uint32 B, then B bytes of codes
+
+If only is not 65535, every value is base + only and B is 0. Otherwise value =
+base + symbol. Codes are canonical: sorted by length, then by symbol, each is
+the one before plus one, with zeros added when the length grows. Bits fill a
+byte from its high end.
+
+
+4. THE MODEL
+
+A Llama-style decoder. For a token at position p:
+
+    x = row of the embedding
+    each layer:  h = rmsnorm(x) * attn_norm
+                 q, k, v = wq h, wk h, wv h;  turn q and k by p
+                 x += wo attention(q, k, v)         K heads serve H
+                 h = rmsnorm(x) * ffn_norm
+                 x += down (silu(gate h) * up h)
+    scores = embedding (rmsnorm(x) * final_norm)
+
+rmsnorm(x) = x / sqrt(mean(x^2) + norm_eps). The turn rotates the pair
+(2i, 2i+1) of each head by p / rope_theta^(2i/E).
+
+srok.c rounds the vector in each matrix product to 8 bits, with one scale for
+each group of 32. It uses no library math but the square root, and the native
+and WebAssembly builds give the same tokens.
+
+
+5. TALKING TO IT
+
+    <|im_start|>system
+    You are a helpful AI assistant named SROK<|im_end|>
+    <|im_start|>user
+    question<|im_end|>
+    <|im_start|>assistant
+
+There is a line break after every <|im_end|> and after "assistant". The answer
+ends with <|im_end|>. The page puts the best passage of the texts before a
+question about Solana.

@@ -1,0 +1,10 @@
+Title: Slots, blocks and epochs
+Date: December 2026
+
+Time on Solana is divided into slots. In each slot one validator, called the leader, may produce a block. The order of leaders is known in advance, so transactions can be sent straight to the next leader.
+
+A slot lasts about 200 milliseconds since October 2026. Before that it lasted about 400 milliseconds.
+
+If a leader is offline, its slot stays empty and the network moves on to the next slot.
+
+An epoch is 432,000 slots. Stake changes take effect at the border between two epochs.

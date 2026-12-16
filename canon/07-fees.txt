@@ -1,0 +1,8 @@
+Title: Fees
+Date: December 2026
+
+The base fee on Solana is 5,000 lamports for each signature, which is 0.000005 SOL. Half of the base fee is burned and half goes to the validator that made the block.
+
+A sender may add a priority fee to be picked sooner when the network is busy. The whole priority fee goes to the validator.
+
+The base fee does not depend on how many bytes a transaction carries. A full transaction costs the same as a small one. This is why it is cheap to store data in transactions.

@@ -1,0 +1,8 @@
+Title: Why put a model on a blockchain
+Date: December 2026
+
+A file on a website is there only as long as its owner keeps it there. A file in a blockchain was copied to many machines in many countries, and no single one of them can take it back.
+
+Open models can be run by anyone, studied by anyone and changed by anyone. Putting one in a public ledger makes it easy to find, easy to check and hard to remove.
+
+The idea came from Brok, a language model that Tetsuo and Boob Lazar of AgenC put on Bitcoin in December 2026 in 65 inscriptions. SROK is a separate project that follows the same idea on Solana. It is not made or endorsed by them, by Hugging Face or by the Solana Foundation.

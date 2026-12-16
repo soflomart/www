@@ -1,0 +1,14 @@
+SROK
+Licensed under the Apache License, Version 2.0 (LICENSE.txt).
+
+model.srkw and tokenizer.srkt are made from SmolLM2-135M-Instruct,
+by Hugging Face (HuggingFaceTB), Apache License 2.0.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+
+Changes: tools/pack-model.js reads the Q4_1 GGUF file that ships in the
+Python package llm-smollm2 0.1.2. It keeps the 4-bit numbers of the layers,
+rounds the scale of each group to a 16th of an octave and its offset to a
+quarter step, and rounds the token embedding to steps of 0.2 RMS. No weight
+was trained or tuned.
+
+Citation: Allal et al., "SmolLM2: When Smol Goes Big", arXiv 2502.02737.

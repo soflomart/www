@@ -1,0 +1,8 @@
+Title: How SROK is stored
+Date: December 2026
+
+SROK is cut into pieces. Each piece holds up to 229,746 bytes. Each piece is cut again into parts that fit into one transaction.
+
+The parts go out as the data of instructions to the Noop program, which accepts any bytes and does nothing. When all the parts of a piece are in blocks, one more transaction records their signatures in order, with the size and the SHA-256 of the piece. The signature of that index transaction is the name of the piece.
+
+The last piece is the manifest. It lists every file, every piece and every hash. One signature, that of the manifest, is enough to find and check the whole of SROK.

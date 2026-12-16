@@ -1,0 +1,10 @@
+Title: Accounts
+Date: December 2026
+
+Everything in the state of Solana lives in an account. An account has an address, a balance in lamports, some data, and an owner. The owner is a program. Only the owner program may change the data of an account or take lamports from it, but anyone may add lamports.
+
+Programs themselves hold no state. A program keeps its data in other accounts and is handed those accounts with each call.
+
+Wallets are accounts too. They are owned by the System Program, and the person who holds the private key signs for them.
+
+A program derived address, or PDA, is an address that has no private key. Only the program it was derived from can sign for it.

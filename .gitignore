@@ -1,0 +1,7 @@
+wallet.json
+*.wallet.json
+state/
+dist/
+public/
+restored/
+node_modules/

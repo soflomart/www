@@ -1,0 +1,16 @@
+SROK
+
+A language model stored on Solana.
+
+Open models should be easy to find, easy to check and hard to take down. So
+this one sits in the ledger of a public blockchain: the weights, the
+tokenizer, the runner, the texts it looks things up in, and the
+code that runs it. Every byte has a hash, and one transaction signature leads to all of
+them.
+
+The model is SmolLM2-135M-Instruct by Hugging Face (Apache License 2.0),
+repacked to 4.2 bits a weight. SROK did not train it.
+
+The idea follows Brok, a language model that Tetsuo and Boob Lazar (AgenC)
+put on Bitcoin in December 2026. SROK is a separate project, not made or
+endorsed by them, by Hugging Face or by the Solana Foundation.

@@ -1,0 +1,8 @@
+Title: The model inside SROK
+Date: December 2026
+
+The model inside SROK is SmolLM2-135M-Instruct. It was made by Hugging Face and released under the Apache 2.0 licence. SROK did not train it. SROK packed it, wrote a new runner for it and put it on Solana.
+
+The model has 134,515,008 weights in 30 layers. SROK stores them in about 4.2 bits each, 71 megabytes in all.
+
+It is a very small model. It writes fluent English, but it often gets facts wrong and it is weak at arithmetic and code. That is why SROK looks up a passage from these texts before it answers a question about Solana, and shows the passage next to the answer.

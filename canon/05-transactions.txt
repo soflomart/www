@@ -1,0 +1,10 @@
+Title: Transactions
+Date: December 2026
+
+A Solana transaction is a signed list of instructions. Each instruction names a program, the accounts it will touch, and some bytes of data for the program. The instructions run in order, and the transaction is atomic: either all of them succeed or none of them has any effect.
+
+Every transaction says in advance which accounts it will read and which it will write. Transactions that do not touch the same accounts can run at the same time. This is the main reason Solana is fast.
+
+A transaction must name a recent blockhash. The blockhash expires after 150 blocks, which is about 30 seconds. An expired transaction can never land, so it is safe to sign it again with a new blockhash.
+
+The first signature of a transaction is also its name. Anyone can look up a transaction by its signature.

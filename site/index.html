@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SROK">
+<meta property="og:image" content="@@SITE@@/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>SROK, a language model stored on Solana</title>
+<meta name="description" content="A language model cut into 346 pieces and stored in Solana transactions. Watch each piece land, then run it in your browser.">
+<meta property="og:title" content="SROK, a language model stored on Solana">
+<meta property="og:description" content="A language model cut into 346 pieces and stored in Solana transactions. Watch each piece land, then run it in your browser.">
+</head>
+<body>
+<header class="wrap top">
+  <a href="/"><img src="/logo.svg" alt="SROK" width="168" height="36"></a>
+  <nav><a href="/" aria-current="page">Tracker</a><a href="/ask">Ask SROK</a></nav>
+  <div class="net" id="net" role="status"></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>A language model that lives in Solana transactions</h1>
+    <p>134 million weights, the code that runs them and the texts behind them, cut into <span id="n1">346</span> pieces. Each piece has a hash, and one signature leads to all of them. The model runs in your browser, not on a server.</p>
+    <div class="acts"><a class="btn" href="/ask">Ask SROK</a><span id="more"></span></div>
+  </section>
+  <section class="slab" aria-labelledby="count">
+    <div class="slabhead"><strong id="count" role="status">Loading the list of pieces</strong><span id="state"></span></div>
+    <ul class="cells" id="cells"></ul>
+    <div class="pick" id="pick" aria-live="polite">Pick a piece to see what it holds and where it is.</div>
+  </section>
+  <section class="two">
+    <h2>How it gets on chain</h2>
+    <ol class="how">
+      <li>Every file is cut into pieces of up to 229,746 bytes, and every piece into parts that fit in one transaction.</li>
+      <li>The parts go out as data for the Noop program, which accepts any bytes and does nothing. There are <span id="n2">about 19,000</span> of these transactions.</li>
+      <li>Once a piece's parts are in blocks, one more transaction lists their signatures with the piece's SHA-256. Its cell lights up here.</li>
+      <li>The manifest goes last. It names every piece, so its signature is all you need to find, check and rebuild the model.</li>
+    </ol>
+  </section>
+  <section class="two">
+    <div><h2>What is inside</h2><p style="margin-top:14px">The model is SmolLM2-135M-Instruct by Hugging Face, packed to 4.2 bits a weight. It is small and often wrong, so SROK looks things up in its own texts and shows you the source.</p></div>
+    <div style="overflow-x:auto"><table><thead><tr><th scope="col">File</th><th scope="col" class="r">Bytes</th><th scope="col" class="r">Pieces on chain</th></tr></thead></table></div>
+  </section>
+  <section class="two">
+    <div><h2>Run it without this site</h2><p style="margin-top:14px">You need Node 20 or newer, a C compiler and a Solana server that keeps old transactions.</p></div>
+    <pre id="cmd"></pre>
+  </section>
+</main>
+<footer class="wrap">
+  <p>The idea follows <a href="https://brok.agenc.ag/" target="_blank" rel="noopener noreferrer">Brok</a>, the language model that Tetsuo and Boob Lazar of AgenC put on Bitcoin. SROK is a separate project. It is not made or endorsed by them, by Hugging Face or by the Solana Foundation.</p>
+  <p>Code and weights: Apache License 2.0. <a href="/files/SPEC.txt">Spec</a>, <a href="/files/STATEMENT.txt">statement</a>, <a href="/files/NOTICE.txt">notice</a>.</p>
+</footer>
+<script type="module" src="/tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Title: Proof of History
+Date: December 2026
+
+Proof of History is a way to show that time has passed between two events. Anatoly Yakovenko described it in the Solana white paper in 2017.
+
+It works by running SHA-256 in a loop. Each output becomes the next input, so the steps must be done one after another and cannot be split over many machines. If a message is mixed into the loop, everyone can see it came after the hashes before it and before the hashes after it. Anyone can check the chain of hashes faster than it was made, because the checking can be split up.
+
+Proof of History is a clock, not a vote. It never decided on its own which block was final.
+
+From 2020 Solana used Proof of History to pace its blocks. That role ended on mainnet on 21 October 2026, when the Alpenglow upgrade went live.

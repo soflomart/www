@@ -1,0 +1,8 @@
+Title: Transaction version 1
+Date: December 2026
+
+For years a Solana transaction could hold at most 1,232 bytes. Version 1 transactions raised the limit to 4,096 bytes. They went live on mainnet on 15 September 2026, under the proposals SIMD-0296 and SIMD-0385.
+
+A version 1 transaction puts its message first and its signatures last. The compute unit limit, the data size limit and the priority fee are fields of the message. Both limits start at zero, so a transaction that forgets to set them always fails.
+
+SROK is stored in version 1 transactions. Each one carries up to 3,894 bytes of the model.

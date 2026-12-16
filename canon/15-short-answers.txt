@@ -1,0 +1,72 @@
+Title: Short answers
+Date: December 2026
+
+Solana is a public blockchain that runs programs and went live in March 2020.
+
+Anatoly Yakovenko created Proof of History and described it in the Solana white paper in 2017.
+
+A transaction on Solana costs 5,000 lamports for each signature, which is 0.000005 SOL, plus a priority fee if you add one.
+
+A lamport is the smallest unit of SOL. One SOL is one billion lamports.
+
+SOL is the native coin of Solana. It pays the fees and is staked to secure the network.
+
+SROK is stored in the data of about 19,000 Solana transactions, 71 megabytes in all.
+
+SROK is a small language model stored on Solana that runs in your browser.
+
+SROK is slow because the model runs on your own device and not on a server.
+
+SROK makes mistakes because its model is very small. Check its answers against these texts.
+
+SROK can be trusted to load the right bytes, because every piece is checked against its SHA-256. Its answers can be wrong, so check them.
+
+Alpenglow is the consensus system of Solana. It replaced TowerBFT on mainnet on 21 October 2026.
+
+Votor is the voting part of Alpenglow.
+
+Brok is a language model that Tetsuo and Boob Lazar of AgenC put on Bitcoin in December 2026.
+
+A blockhash is the name of a recent block. A transaction must include one, and it expires after about 30 seconds.
+
+A blockchain is a list of blocks of transactions that many computers keep and check together.
+
+A validator is a computer that checks transactions, votes on blocks and keeps the state of Solana.
+
+A leader is the validator that may produce the block in a slot.
+
+A slot is the time in which one leader may produce a block, about 200 milliseconds.
+
+An epoch is 432,000 slots, which is about one day.
+
+An account is a place on Solana that holds a balance, some data and the address of its owner program.
+
+A program is code on Solana that anyone can call. Other blockchains call it a smart contract.
+
+A PDA is an address with no private key. Only the program it was derived from can sign for it.
+
+Rent is the deposit an account must hold. It comes back when the account is closed.
+
+The person who opens an account pays its rent, and gets it back when the account is closed.
+
+The size of a transaction is at most 4,096 bytes since September 2026. Before that the limit was 1,232 bytes.
+
+The ledger is the full history of blocks and transactions. The state is what every account holds right now.
+
+A wallet is an account whose private key is held by a person.
+
+A priority fee is an extra fee that gets a transaction picked sooner.
+
+Staking means locking SOL with a validator to give its votes more weight.
+
+A hash is a short fingerprint of data. If the data changes, the hash changes.
+
+The Noop program is a Solana program that accepts any data and does nothing.
+
+The manifest is the list of every file, piece and hash of SROK. Its signature is enough to find all the rest.
+
+The model inside SROK is SmolLM2-135M-Instruct by Hugging Face, with 134,515,008 weights.
+
+Putting a model on a blockchain makes it easy to find, easy to check and hard to remove.
+
+Solana is fast because transactions that touch different accounts run at the same time.

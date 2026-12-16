@@ -1,0 +1,8 @@
+Title: Do not trust, verify
+Date: December 2026
+
+A hash is a short fingerprint of some data. SHA-256 turns any file into 32 bytes. If a single bit of the file changes, the fingerprint changes completely, and nobody knows a way to make two files with the same fingerprint.
+
+When SROK loads, the page computes the SHA-256 of every piece and compares it with the manifest. A piece that does not match is refused. It makes no difference whether the bytes came from a Solana server or from a faster copy on a web host: the check is the same.
+
+The model runs on your own device. Your questions are not sent anywhere.

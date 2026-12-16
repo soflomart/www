@@ -4,6 +4,9 @@ import path from 'node:path';
 import readline from 'node:readline/promises';
 import { spawnSync } from 'node:child_process';
 import { ROOT } from './layout.js';
+// texts.json is the same set of files in one, for a copy without the folder canon
+const one = path.join(ROOT, 'texts.json'), dir = path.join(ROOT, 'canon');
+if (fs.existsSync(one)) { fs.mkdirSync(dir, { recursive: true }); for (const [f, t] of Object.entries(JSON.parse(fs.readFileSync(one, 'utf8')))) fs.writeFileSync(path.join(dir, path.basename(f)), t); }
 const cluster = process.env.SROK_CLUSTER || 'mainnet', key = process.env.SROK_KEY || [path.join(ROOT, 'wallet.json'), path.join(ROOT, '..', 'wallet.json')].find((f) => fs.existsSync(f));
 const run = (...a) => spawnSync(process.execPath, [path.join(ROOT, 'tools', 'send.js'), '--cluster', cluster, '--key', key, '--rps', '3', ...a], { stdio: 'inherit', cwd: ROOT }).status;
 console.log('\nSROK: второй набор текстов\n');

@@ -10,6 +10,8 @@ export const explorer = (kind, id, cluster) => `https://explorer.solana.com/${ki
 const json = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' did not load (' + r.status + ')'); return r.json(); };
 export async function facts() {
   const [rel, chain] = await Promise.all([json('/release.json'), json('/chain.json')]);
+  // the public mainnet server turns browsers away, so chain.json may name another one
+  if (chain.cluster && /^https:\/\//.test(chain.rpc || '')) RPC[chain.cluster] = chain.rpc;
   return { rel, chain: chain.cluster ? chain : null };
 }
 

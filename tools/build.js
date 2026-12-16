@@ -21,5 +21,6 @@ fs.writeFileSync(path.join(out, 'release.json'), JSON.stringify({ version: rel.v
 const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '');
 for (const p of ['index.html', 'ask.html']) fs.writeFileSync(path.join(out, p), fs.readFileSync(path.join(out, p), 'utf8').replaceAll('@@SITE@@', site));
 const chain = JSON.parse(fs.readFileSync(path.join(out, 'chain.json'), 'utf8'));
+if (chain.cluster && !['mainnet', 'devnet'].includes(chain.cluster)) throw new Error('site/chain.json comes from a test run');
 if (chain.ids && Object.keys(chain.ids).length !== rel.pieces.length) throw new Error('site/chain.json belongs to another release');
 console.log(`public/ is ready: ${rel.pieces.length + 1} pieces, about ${transactions} transactions`);

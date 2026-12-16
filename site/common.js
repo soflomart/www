@@ -1,4 +1,6 @@
 // What both pages share: the list of pieces, the network line and the slab of cells.
+import { Rpc } from '/chain.js';
+
 export const $ = (id) => document.getElementById(id);
 export const num = (n) => Number(n).toLocaleString('en-US');
 export const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
@@ -14,6 +16,17 @@ export async function facts() {
   if (chain.cluster && /^https:\/\//.test(chain.rpc || '')) RPC[chain.cluster] = chain.rpc;
   return { rel, chain: chain.cluster ? chain : null };
 }
+
+// Follows the release through this site's own reader, api/chain.js.
+class ViaSite extends Rpc {
+  async call(method, params = []) {
+    const q = { getSlot: () => 'm=slot', getSignaturesForAddress: () => 'm=sigs' + (params[1].before ? '&before=' + params[1].before : ''), getTransaction: () => 'm=tx&s=' + params[0] }[method]();
+    const r = await fetch('/api/chain?' + q), j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    return j.result;
+  }
+}
+export const reader = (chain) => (chain.cluster === 'mainnet' && !chain.rpc ? new ViaSite('') : new Rpc(RPC[chain.cluster], { rps: 3.5 }));
 
 const RAMP = [[0, 0, 252, 217], [.16, 8, 225, 224], [.4, 75, 148, 244], [.64, 141, 82, 255], [.86, 210, 30, 252], [1, 244, 6, 246]];
 function shade(t) {

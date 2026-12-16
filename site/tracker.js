@@ -1,5 +1,5 @@
-import { $, num, el, link, RPC, NET, explorer, facts, slab } from '/common.js';
-import { Rpc, readIndex, INDEX, isSig } from '/chain.js';
+import { $, num, el, link, NET, explorer, facts, slab, reader } from '/common.js';
+import { readIndex, INDEX, isSig } from '/chain.js';
 
 let rel, chain, grid, rpc, picked = null;
 const at = new Map();             // piece number -> { id, slot }
@@ -69,10 +69,13 @@ async function follow() {
   }
 }
 async function slots() {
-  const ids = [...at.entries()].filter(([, a]) => !a.slot);
-  for (let i = 0; i < ids.length; i += 250) {
-    const some = ids.slice(i, i + 250), r = await rpc.call('getSignatureStatuses', [some.map(([, a]) => a.id), { searchTransactionHistory: true }]);
-    r.value.forEach((v, j) => { if (v && !v.err) at.get(some[j][0]).slot = v.slot; });
+  if ([...at.values()].every((a) => a.slot)) return;
+  const by = new Map([...at.values()].map((a) => [a.id, a]));
+  for (let before, k = 0; k < 5; k++) {
+    const l = await rpc.call('getSignaturesForAddress', [chain.release, { limit: 1000, commitment: 'confirmed', ...(before ? { before } : {}) }]);
+    for (const x of l) if (by.has(x.signature) && !x.err) by.get(x.signature).slot = x.slot;
+    if (l.length < 1000) break;
+    before = l[l.length - 1].signature;
   }
 }
 async function tick() {
@@ -81,7 +84,7 @@ async function tick() {
     $('net').textContent = `${NET[chain.cluster]}, slot ${num(s)}`;
     if (!chain.manifest) await follow(); else await slots();
     show();
-  } catch (e) { $('net').textContent = `${NET[chain.cluster]}: the public server is not answering. Trying again.`; }
+  } catch (e) { $('net').textContent = `${NET[chain.cluster]}: the server is not answering. Trying again.`; }
 }
 
 try {
@@ -92,7 +95,7 @@ try {
   grid = slab($('cells'), [...rel.pieces, last], detail);
   table();
   if (chain) {
-    rpc = new Rpc(RPC[chain.cluster], { rps: 3.5 });
+    rpc = reader(chain);
     if (chain.manifest) { for (const [n, id] of Object.entries(chain.ids)) if (isSig(id)) land(+n, id); land(rel.pieces.length, chain.manifest); }
     show();
     tick();

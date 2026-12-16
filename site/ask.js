@@ -35,7 +35,9 @@ async function fromSite(f) {
   return out;
 }
 async function fromChain() {
-  const url = $('rpc').value.trim(), open = url === RPC[chain.cluster], rpc = new Rpc(url, open ? { rps: 3.8, width: 10 } : { rps: 45, width: 48 });
+  const url = $('rpc').value.trim();
+  if (!/^https?:\/\//.test(url)) throw new Error('Enter the address of a Solana RPC server that keeps old transactions.');
+  const open = url === RPC[chain.cluster], rpc = new Rpc(url, open ? { rps: 3.8, width: 10 } : { rps: 45, width: 48 });
   $('lstate').textContent = 'Reading the manifest';
   const m = await readPiece(rpc, chain.manifest, { sha256: chain.manifest_sha256, bytes: chain.manifest_bytes });
   const list = JSON.parse(new TextDecoder().decode(m.bytes)).files;
@@ -130,7 +132,8 @@ try {
   if (chain && chain.manifest) {
     for (const f of rel.files) if (f.group === 'canon') home[f.name] = chain.ids[f.pieces[0]];
     const tx = need().reduce((s, f) => s + Math.ceil(f.bytes / 3894) + f.pieces.length, 0);
-    $('slow').disabled = false; $('rpcbox').hidden = false; $('rpc').value = RPC[chain.cluster];
-    $('slowtext').textContent = `Reads ${num(tx)} transactions. The public server allows about 4 a second, so that takes ${Math.round(tx / 3.8 / 60)} minutes. With your own RPC server it takes a few.`;
+    $('slow').disabled = false; $('rpcbox').hidden = false; const own = chain.cluster === 'mainnet' && !chain.rpc;
+    $('rpc').value = own ? '' : RPC[chain.cluster]; $('rpc').placeholder = 'https://';
+    $('slowtext').textContent = own ? `Reads ${num(tx)} transactions through a Solana RPC server of your choice. The public one does not answer browsers.` : `Reads ${num(tx)} transactions. The public server allows about 4 a second, so that takes ${Math.round(tx / 3.8 / 60)} minutes. With your own RPC server it takes a few.`;
   }
 } catch (e) { fail('The list of pieces did not load. Reload the page to try again.'); console.error(e); }

@@ -34,7 +34,7 @@ if (!(rps > 0) || !Number.isInteger(fee) || fee < 0) stop('--rps must be above 0
 if (cluster === 'mainnet' && fee > 100000) stop('A priority fee above 100000 lamports a transaction looks like a mistake.');
 const key = loadKey(arg('key', 'wallet.json'));
 // the public servers count each method on its own, so each kind of call gets its own clock
-const rpc = new Rpc(url, { rps: Math.max(1, rps / 2) }), sender = new Rpc(url, { rps, tries: 6 });
+const rpc = new Rpc(url, { rps: Math.max(1, rps / 2) });
 
 console.log('Getting the files ready ...');
 await makeModel();
@@ -125,41 +125,59 @@ const line = () => {
   if (process.stdout.isTTY) process.stdout.write('\r' + t + '   '); else if (landed % 500 === 0) console.log(t);
 };
 
+// Sending has one queue. A transaction is signed only when its turn comes, because a blockhash lives 30 seconds.
+let nextAt = 0, misses = 0;
+async function turn() { const now = Date.now(), at = Math.max(now, nextAt); nextAt = at + 1000 / rps; if (at > now) await sleep(at - now); }
+async function post(tx, preflight) {
+  let why, wait = 2000;
+  try {
+    const q = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'sendTransaction', params: [tx, { encoding: 'base64', skipPreflight: !preflight, preflightCommitment: 'confirmed', maxRetries: 5 }] }) });
+    if (!q.ok) { why = 'the RPC server answered ' + q.status; wait = q.status === 403 ? 15000 : Math.min(30000, (Number(q.headers.get('retry-after')) || 3) * 1000); }
+    else {
+      const j = await q.json();
+      if (!j.error || /already been processed/i.test(j.error.message)) { misses = 0; return; }
+      why = j.error.message;
+      if (/insufficient|no record of a prior credit|signature verification|too large/i.test(why)) { const e = new Error(why); e.fatal = true; throw e; }
+      if (/blockhash not found/i.test(why)) { misses = 0; return; }
+    }
+  } catch (e) { if (e.fatal) throw e; why = e.message; }
+  nextAt = Math.max(nextAt, Date.now() + wait);
+  if (++misses >= 40) { const e = new Error(why); e.again = true; throw e; }
+}
+
 // Gets one frame into a block and returns its signature.
 async function land(id, data, readonly) {
   let r = S.get(id);
+  const yes = (n) => { write({ k: id, ok: r.s }); r.ok = true; landed++; spent += n; line(); return r.s; };
   if (r && r.ok) return r.s;
-  if (r) {
-    if (await watch(r.s, r.h, true) === 'ok') { write({ k: id, ok: r.s }); r.ok = true; landed++; line(); return r.s; }
-  }
-  for (let n = 0; n < 40 && !fault; n++) {
-    const t = buildTx({ key, program, data, blockhash: bh.hash, readonly, fee }), last = bh.last;
+  if (r && await watch(r.s, r.h, true) === 'ok') return yes(0);
+  for (let n = 0; n < 60 && !fault; n++) {
+    await turn();
+    const t = buildTx({ key, program, data, blockhash: bh.hash, readonly, fee }), last = bh.last, b64 = t.tx.toString('base64');
     r = { s: t.signature, h: last, ok: false };
     S.set(id, r);
     write({ k: id, s: r.s, h: last });
-    const wait = watch(r.s, last, false);
     let end = null;
+    const wait = watch(r.s, last, false);
     wait.then((x) => { end = x; });
-    const b64 = t.tx.toString('base64');
-    for (let again = 0; !end && height <= last; again++) {
-      try {
-        await sender.call('sendTransaction', [b64, { encoding: 'base64', skipPreflight: again > 0 || n > 0 || landed > 20, preflightCommitment: 'confirmed', maxRetries: 5 }]);
-        if (!again) sent++;
-      } catch (e) {
-        if (e.final && !/already been processed|Blockhash not found/i.test(e.message)) { fault = fault || e; open.delete(r.s); throw e; }
-        if (/Blockhash not found/i.test(e.message)) await sleep(500);
+    sent++;
+    try {
+      await post(b64, landed < 20);
+      while (!end && height <= last && !fault) {
+        for (let i = 0; i < 60 && !end; i++) await sleep(100);      // 6 seconds, then the same bytes again
+        if (!end && height <= last) { await turn(); if (!end) await post(b64, false); }
       }
-      for (let i = 0; i < 80 && !end; i++) await sleep(100);      // 8 seconds, then the same bytes again
-    }
+    } catch (e) { fault = fault || e; throw e; }
     const how = await wait;
-    if (how === 'ok') { write({ k: id, ok: r.s }); r.ok = true; landed++; spent += 5000 + fee; line(); return r.s; }
+    if (how === 'ok') return yes(5000 + fee);
     if (how !== 'expired') { fault = new Error('a transaction ' + how); throw fault; }
   }
-  throw fault || new Error('a transaction did not land after 40 tries');
+  throw fault || new Error('a transaction did not land after 60 tries');
 }
 
 const ids = {};
-const gate = { free: 120, queue: [] };                             // transactions on their way at once
+const gate = { free: Math.max(12, Math.ceil(rps * 6)), queue: [] };                             // transactions on their way at once
 const enter = () => (gate.free > 0 ? (gate.free--, Promise.resolve()) : new Promise((r) => gate.queue.push(r)));
 const leave = () => { const n = gate.queue.shift(); if (n) n(); else gate.free++; };
 const through = async (f) => { await enter(); try { return await f(); } finally { leave(); } };
@@ -194,5 +212,7 @@ try {
   process.exit(0);
 } catch (e) {
   quit = true;
-  stop('Stopped: ' + e.message + '\nWhat is done is saved. Run the same command to go on.');
+  console.error('\nStopped: ' + e.message + '\nWhat is done is saved. Run the same command to go on.');
+  fs.writeFileSync(path.join(dir, 'last-error.txt'), new Date().toISOString() + ' ' + (e.stack || e.message) + '\n');
+  process.exit(e.fatal ? 1 : 3);             // 3: worth trying again
 }

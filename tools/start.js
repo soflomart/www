@@ -70,7 +70,7 @@ async function server() {
   }
 }
 
-const send = (url, ...more) => spawnSync(process.execPath, [path.join(ROOT, 'tools', 'send.js'), '--cluster', cluster, '--key', file, '--rpc', url, '--rps', url === PUBLIC ? '3.8' : '8', ...more], { stdio: 'inherit', cwd: ROOT }).status === 0;
+const send = (url, ...more) => spawnSync(process.execPath, [path.join(ROOT, 'tools', 'send.js'), '--cluster', cluster, '--key', file, '--rpc', url, '--rps', url === PUBLIC ? '3.6' : '8', ...more], { stdio: 'inherit', cwd: ROOT }).status;
 
 async function main() {
   say('\nSROK: запись модели в Solana (' + cluster + ')\nОстановить в любой момент: Ctrl+C. Запустишь снова, и всё продолжится с того же места.');
@@ -96,12 +96,19 @@ async function main() {
   say(`Денег хватает: ${(have / 1e9).toFixed(4)} SOL.`);
   say('\nВ папке появился файл for-claude.txt. Скинь его Claude, чтобы на сайте включился живой трекер. Ключа в нём нет.');
   head(4, 'ПРОБА');
-  say('Отправлю 2 транзакции (0,00001 SOL) и прочитаю их обратно.' + (cluster === 'mainnet' ? ' Когда спросит, набери MAINNET.' : ''));
-  if (!send(url, '--try')) { say('\nПроба не прошла, остальное не отправлено. Скопируй Claude текст ошибки.'); return; }
+  if (paid >= 2) say('Проба уже пройдена раньше, пропускаю.');
+  else say('Отправлю 2 транзакции (0,00001 SOL) и прочитаю их обратно.' + (cluster === 'mainnet' ? ' Когда спросит, набери MAINNET.' : ''));
+  if (paid < 2 && send(url, '--try') !== 0) { say('\nПроба не прошла, остальное не отправлено. Скопируй Claude текст ошибки.'); return; }
   head(5, 'ОТПРАВКА ВСЕЙ МОДЕЛИ');
   say('Расход около 0,095 SOL, отменить потом нельзя. Компьютер не должен уснуть.');
-  if (!/^(да|yes|y|д)$/i.test(await ask('Проба прошла. Отправлять всё? Набери да и нажми Enter: '))) { say('Хорошо, остальное не отправлено. Запусти снова, когда решишь.'); return; }
-  if (!send(url, '--go', '--yes')) { say('\nОтправка остановилась. Запусти ещё раз, она продолжит с того же места.'); return; }
+  if (!/^(да|yes|y|д)$/i.test(await ask(paid > 2 ? `Уже записано ${paid}. Продолжать? Набери да и нажми Enter: ` : 'Проба прошла. Отправлять всё? Набери да и нажми Enter: '))) { say('Хорошо, остальное не отправлено. Запусти снова, когда решишь.'); return; }
+  for (let n = 1; ; n++) {
+    const st = send(url, '--go', '--yes');
+    if (st === 0) break;
+    if (st !== 3 || n >= 200) { say('\nОтправка остановилась, всё сделанное сохранено. Скопируй Claude текст ошибки.'); return; }
+    say('\nСвязь прервалась. Ничего не нажимай: через 30 секунд продолжу сам с того же места.');
+    await sleep(30000);
+  }
   const c = JSON.parse(fs.readFileSync(site, 'utf8'));
   say(`\nГОТОВО. Вся модель записана в Solana.\n\nПодпись манифеста: ${c.manifest}\n\nОсталось обновить сайт: скинь Claude файл chain.json из папки site.`);
 }

@@ -54,6 +54,14 @@ if (fs.existsSync(log)) for (const l of fs.readFileSync(log, 'utf8').split('\n')
   if (r.s) S.set(r.k, { s: r.s, h: r.h, ok: false });
   else if (r.ok && S.get(r.k) && S.get(r.k).s === r.ok) S.get(r.k).ok = true;
 }
+// one sender at a time, or the same part could be paid for twice: the sender touches this file while it runs
+const lock = path.join(dir, cluster + '.lock'), busy = has('go') || has('try');
+if (busy) {
+  if (fs.existsSync(lock) && Date.now() - fs.statSync(lock).mtimeMs < 25000) { console.error('\nSROK is already being sent in another window, or was a moment ago. Close it and try again in half a minute.'); process.exit(3); }
+  const touch = () => fs.writeFileSync(lock, String(process.pid));
+  touch(); setInterval(touch, 5000).unref();
+  process.on('exit', () => { try { fs.unlinkSync(lock); } catch { /* gone already */ } });
+}
 const fd = fs.openSync(log, 'a'), write = (o) => fs.writeSync(fd, JSON.stringify(o) + '\n');
 const k = (hash, part) => hash.slice(0, 32) + '.' + part;
 const done = [...S.values()].filter((r) => r.ok).length, left = Math.max(0, parts + listTx - done), cost = left * (5000 + fee);
@@ -101,24 +109,41 @@ const open = new Map();          // signature -> { key, last, wake }
     for (let i = 0; i < all.length; i += 256) {
       const some = all.slice(i, i + 256), seen = height;
       try {
-        const r = await rpc.call('getSignatureStatuses', [some, { searchTransactionHistory: some.some((s) => open.get(s)?.old) }]);
+        const r = await rpc.call('getSignatureStatuses', [some, { searchTransactionHistory: false }]);
         r.value.forEach((v, j) => {
           const o = open.get(some[j]);
           if (!o) return;
           if (v && v.err) { open.delete(some[j]); o.wake('failed: ' + JSON.stringify(v.err)); }
           else if (v && (v.confirmationStatus === 'confirmed' || v.confirmationStatus === 'finalized')) { open.delete(some[j]); o.wake('ok'); }
-          // give a late answer 20 blocks of grace, then look through the whole history twice before calling it lost
-          else if (!v && seen > o.last + 20 && (o.old = true) && ++o.missing >= 3) { open.delete(some[j]); o.wake('expired'); }
+          // 20 blocks of grace for a late answer
+          else if (!v && seen > o.last + 20 && ++o.missing >= 3) { open.delete(some[j]); o.wake('expired'); }
         });
       } catch (e) { /* asked again on the next round */ }
     }
     await sleep(700);
   }
 })();
-const watch = (s, last, old) => new Promise((wake) => open.set(s, { last, wake, old, missing: 0 }));
+const watch = (s, last) => new Promise((wake) => open.set(s, { last, wake, missing: 0 }));
+// The wallet's own newest 1000 transactions. Public servers are slow to search for signatures one by one.
+let book = null;
+function history() {
+  if (!book || Date.now() - book.at > 4000) book = { at: Date.now(), list: rpc.call('getSignaturesForAddress', [key.address, { limit: 1000, commitment: 'confirmed' }]).then((l) => new Map(l.map((x) => [x.signature, x.err]))) };
+  return book.list;
+}
+// What an earlier run sent without seeing the answer: wait until none of it can land any more, then look it up.
+const loose = [...S.entries()].filter(([, r]) => !r.ok);
+let found = 0;
+if (loose.length) {
+  console.log(`  Checking ${loose.length} transactions of the last run ...`);
+  const last = Math.max(...loose.map(([, r]) => r.h));
+  while (height <= last + 20) { await sleep(3000); await fresh().catch(() => {}); }
+  const l = await history();
+  for (const [id, r] of loose) if (l.has(r.s) && !l.get(r.s)) { r.ok = true; found++; write({ k: id, ok: r.s }); } else S.delete(id);
+  console.log(`  ${found} of them are in blocks, the others go out again.\n`);
+}
 
 const t0 = Date.now();
-let sent = 0, landed = done;
+let sent = 0, landed = done + found;
 const line = () => {
   const n = parts + listTx, r = sent / ((Date.now() - t0) / 60000 || 1);
   const t = `  ${landed} of about ${n} in blocks  ${(100 * Math.min(1, landed / n)).toFixed(1)}%  ${r.toFixed(0)} a minute  spent ${SOL(spent)}`;
@@ -151,7 +176,6 @@ async function land(id, data, readonly) {
   let r = S.get(id);
   const yes = (n) => { write({ k: id, ok: r.s }); r.ok = true; landed++; spent += n; line(); return r.s; };
   if (r && r.ok) return r.s;
-  if (r && await watch(r.s, r.h, true) === 'ok') return yes(0);
   for (let n = 0; n < 60 && !fault; n++) {
     await turn();
     const t = buildTx({ key, program, data, blockhash: bh.hash, readonly, fee }), last = bh.last, b64 = t.tx.toString('base64');
@@ -159,7 +183,7 @@ async function land(id, data, readonly) {
     S.set(id, r);
     write({ k: id, s: r.s, h: last });
     let end = null;
-    const wait = watch(r.s, last, false);
+    const wait = watch(r.s, last);
     wait.then((x) => { end = x; });
     sent++;
     try {
@@ -170,7 +194,7 @@ async function land(id, data, readonly) {
       }
     } catch (e) { fault = fault || e; throw e; }
     const how = await wait;
-    if (how === 'ok') return yes(5000 + fee);
+    if (how === 'ok' || (how === 'expired' && await history().then((l) => l.has(t.signature) && !l.get(t.signature)))) return yes(5000 + fee);
     if (how !== 'expired') { fault = new Error('a transaction ' + how); throw fault; }
   }
   throw fault || new Error('a transaction did not land after 60 tries');

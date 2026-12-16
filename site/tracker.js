@@ -87,6 +87,17 @@ async function tick() {
   } catch (e) { $('net').textContent = `${NET[chain.cluster]}: the server is not answering. Trying again.`; }
 }
 
+// The token, once site/token.json names one.
+fetch('/token.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ mint, fees }) => {
+  const ok = (a) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a || '');
+  if (!ok(mint) || !ok(fees)) return;
+  $('mint').textContent = mint;
+  $('pump').href = 'https://pump.fun/coin/' + mint;
+  $('fees').textContent = fees; $('fees').href = explorer('address', fees, 'mainnet');
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(mint); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy it by hand'; } setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000); });
+  $('token').hidden = false;
+}).catch(() => {});
+
 try {
   ({ rel, chain } = await facts());
   rel.bytes = rel.pieces.reduce((s, p) => s + p.bytes, 0);

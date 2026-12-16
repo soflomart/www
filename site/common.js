@@ -36,25 +36,31 @@ function shade(t) {
   return `rgb(${[1, 2, 3].map((j) => Math.round(a[j] + (b[j] - a[j]) * k))})`;
 }
 
-// One button a piece. set(n, 'done' | 'wait' | '') lights it; onPick gets the piece.
-export function slab(list, pieces, onPick) {
+export const tint = shade;
+
+// One button a piece, in one list or in several that share the colours of their frame.
+// set(n, 'done' | '') lights it; onPick gets the piece.
+export function slab(lists, onPick, frame) {
   const name = (p) => p.name + (p.parts > 1 ? `, piece ${p.part} of ${p.parts}` : '');
-  const cells = pieces.map((p) => {
+  const cells = new Map(), order = [];
+  const choose = (p) => { for (const [n, c] of cells) c.classList.toggle('sel', n === p.n); onPick && onPick(p); };
+  for (const { list, pieces } of lists) for (const p of pieces) {
     const b = el('button');
     b.type = 'button'; b.title = name(p); b.setAttribute('aria-label', name(p));
-    b.addEventListener('click', () => { for (const c of cells) c.classList.toggle('sel', c === b); onPick && onPick(p); });
+    b.addEventListener('click', () => choose(p));
     list.append(el('li', '', b));
-    return b;
-  });
+    cells.set(p.n, b); order.push(b);
+  }
+  const box = frame || lists[0].list;
   const paint = () => {
-    const h = list.offsetHeight - (cells[0] ? cells[0].offsetHeight : 0);
-    for (const c of cells) c.style.setProperty('--c', shade(h > 0 ? c.parentNode.offsetTop / h - list.offsetTop / h : 0));
+    const top = box.getBoundingClientRect().top, h = box.offsetHeight - 30;
+    for (const c of order) c.style.setProperty('--c', shade(h > 0 ? (c.getBoundingClientRect().top - top) / h : 0));
   };
-  new ResizeObserver(paint).observe(list);
-  list.addEventListener('keydown', (e) => {
-    const i = cells.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (i < 0 || !d || !cells[i + d]) return;
-    e.preventDefault(); cells[i + d].focus();
+  new ResizeObserver(paint).observe(box);
+  box.addEventListener('keydown', (e) => {
+    const i = order.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (i < 0 || !d || !order[i + d]) return;
+    e.preventDefault(); order[i + d].focus();
   });
-  return { name, set: (n, st) => { const c = cells[n]; if (!c) return; c.classList.toggle('done', st === 'done'); c.classList.toggle('wait', st === 'wait'); } };
+  return { name, choose, set: (n, st) => { const c = cells.get(n); if (c) c.classList.toggle('done', st === 'done'); } };
 }

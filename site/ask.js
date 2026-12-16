@@ -78,7 +78,7 @@ async function load(chained) {
     $('lstate').textContent = 'SROK is running on your device';
     $('room').hidden = false; $('q').focus({ preventScroll: true });
     document.body.dataset.ready = '1';
-  } catch (e) { $('gate').hidden = false; $('load').hidden = true; fail(e.message === 'Failed to fetch' ? 'The server did not answer. Try again, or use another one.' : e.message); console.error(e); }
+  } catch (e) { $('gate').hidden = false; $('lcount').textContent = 'Not loaded'; $('lstate').textContent = ''; fail(e.message === 'Failed to fetch' ? 'The server did not answer. Try again, or use another one.' : e.message); console.error(e); }
 }
 
 // ---- asking --------------------------------------------------------------------------------------------------
@@ -126,7 +126,8 @@ $('slow').addEventListener('click', () => load(true));
 try {
   ({ rel, chain } = await facts());
   const inUse = new Set(need().flatMap((f) => f.pieces));
-  grid = slab($('cells'), rel.pieces.filter((p) => inUse.has(p.n)));
+  grid = slab([{ list: $('cells'), pieces: rel.pieces.filter((p) => inUse.has(p.n)) }]);
+  $('lcount').textContent = `${inUse.size} pieces, not loaded yet`;
   $('net').textContent = chain && chain.manifest ? 'On ' + NET[chain.cluster] : 'Not on chain yet';
   $('fast').disabled = false;
   if (chain && chain.manifest) {

@@ -1,35 +1,68 @@
-import { $, num, el, link, NET, explorer, facts, slab, reader } from '/common.js';
+import { $, num, el, link, NET, explorer, facts, slab, reader, tint } from '/common.js';
+import { drawMark } from '/mark.js';
 import { readIndex, INDEX, isSig } from '/chain.js';
 
 let rel, chain, grid, rpc, picked = null;
 const at = new Map();             // piece number -> { id, slot }
 const total = () => rel.pieces.length + 1;
 
+let mark = null, total_bytes = 0;
 function show() {
-  const n = [...at.keys()].length, all = total(), bytes = rel.pieces.reduce((s, p) => s + (at.has(p.n) ? p.bytes : 0), 0);
-  $('count').textContent = `${n} of ${all} pieces on chain`;
+  const n = at.size, all = total(), bytes = rel.pieces.reduce((s, p) => s + (at.has(p.n) ? p.bytes : 0), 0) + (at.has(rel.pieces.length) ? chain.manifest_bytes || 0 : 0);
+  const where = [...at.values()].map((a) => a.slot).filter(Boolean), full = n === all;
+  $('done').textContent = num(n); $('all').textContent = num(all);
+  $('c-done').textContent = num(n); $('c-none').textContent = num(all - n);
+  $('count').textContent = !chain ? 'Not sent yet' : full ? 'All on Solana' : 'Going out';
   $('state').textContent = !chain ? 'All pieces are built and tested. None has been sent yet.'
-    : n === all ? `All ${num(rel.bytes)} bytes are in ${NET[chain.cluster]} blocks.` : `${num(bytes)} of ${num(rel.bytes)} bytes. This page follows along by itself.`;
+    : full ? `All ${num(all)} pieces sit in ${NET[chain.cluster]} blocks` + (where.length === all ? `, slots ${num(Math.min(...where))} to ${num(Math.max(...where))}` : '') + '. The page checks every hash before it runs a byte.'
+      : 'This page follows along by itself. A cell lights up once a block holds its piece.';
+  const part = 100 * bytes / total_bytes;
+  $('fill').style.width = bytes ? `max(8px, ${part.toFixed(2)}%)` : '0'; $('meter').setAttribute('aria-valuenow', part.toFixed(0));
+  $('bytes').textContent = `${num(bytes)} of ${num(total_bytes)} bytes in Solana blocks`;
   for (const [k, td] of rows) { const f = rel.files[k], c = f.pieces.filter((i) => at.has(i)).length; td.textContent = `${c} of ${f.pieces.length}`; }
   mrow.textContent = `${at.has(rel.pieces.length) ? 1 : 0} of 1`;
-  $('more').replaceChildren();
-  if (at.has(rel.pieces.length)) $('more').append(link(explorer('tx', at.get(rel.pieces.length).id, chain.cluster), 'See the manifest transaction'));
-  const id = at.has(rel.pieces.length) ? at.get(rel.pieces.length).id : 'MANIFEST_SIGNATURE', net = chain ? chain.cluster : 'devnet';
+  for (const g of groups) g.count.textContent = `${g.pieces.filter((p) => at.has(p.n)).length} of ${g.pieces.length}`;
+  const m = at.get(rel.pieces.length), links = [];
+  if (m) links.push(link(explorer('tx', m.id, chain.cluster), 'the manifest'));
+  if (chain) links.push(link(explorer('address', chain.release, chain.cluster), 'all index transactions'), link(explorer('address', chain.publisher, chain.cluster), 'the wallet that sent it'));
+  $('more').replaceChildren(...links);
+  const id = m ? m.id : 'MANIFEST_SIGNATURE', net = chain ? chain.cluster : 'devnet';
   $('cmd').textContent = `node tools/fetch.js ${id} --cluster ${net}\ncd restored\ncc -std=gnu11 -O3 -ffp-contract=off -o srok engine/srok.c -lm\n./srok model.srkw tokenizer.srkt "What is the capital of Japan?"`;
+  for (const [k, tr] of every) {
+    const a = at.get(k);
+    if (a && tr.dataset.slot !== String(a.slot || 0)) { tr.dataset.slot = a.slot || 0; tr.children[3].textContent = a.slot ? num(a.slot) : 'on chain'; tr.children[4].replaceChildren(link(explorer('tx', a.id, chain.cluster), a.id.slice(0, 8) + '…')); }
+  }
+  if (mark) mark.update((k) => at.has(k));
   if (picked) detail(picked);
 }
 
 function detail(p) {
   picked = p;
   const a = at.get(p.n), box = $('pick');
-  box.replaceChildren(el('div', '', el('b', '', grid.name(p)), `, ${num(p.bytes)} bytes`), el('div', '', 'SHA-256 ', el('code', '', p.sha256 || 'known once every other piece is on chain')));
+  box.replaceChildren(el('div', '', el('b', '', grid.name(p)), `, ${num(p.bytes)} bytes, piece ${num(p.n + 1)} of ${num(total())}`), el('div', '', 'SHA-256 ', el('code', '', p.sha256 || 'known once every other piece is on chain')));
   box.append(a ? el('div', '', a.slot ? `In slot ${num(a.slot)}. ` : 'On chain. ', link(explorer('tx', a.id, chain.cluster), 'See its index transaction')) : el('div', '', 'Not on chain yet.'));
+}
+
+const groups = [], every = new Map();
+function pieces(last) {
+  const list = [...rel.pieces, last];
+  for (const g of rel.groups) {
+    const mine = list.filter((p) => p.group === g.id), ul = el('ul', 'cells'), count = el('span', 'gcount');
+    groups.push({ list: ul, pieces: mine, count });
+    $('groups').append(el('div', 'group', el('div', 'ghead', el('h3', '', g.title), count, el('span', 'gabout', g.about)), ul));
+  }
+  grid = slab(groups, detail, $('groups'));
+  for (const p of list) {
+    const tr = el('tr', '', el('td', 'r', num(p.n + 1)), el('td', '', grid.name(p)), el('td', 'r', num(p.bytes)), el('td', '', 'not sent'), el('td'));
+    every.set(p.n, tr); $('rows').append(tr);
+  }
+  mark = drawMark($('mark'), list, tint, { name: grid.name, hover: (p) => { $('cap').textContent = p ? grid.name(p) : 'Each cell is one piece of the model'; }, pick: (p) => { grid.choose(p); $('pick').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 }
 
 const rows = [];
 let mrow;
 function table() {
-  const t = document.querySelector('table');
+  const t = $('files');
   for (const g of rel.groups) {
     const b = el('tbody', 'g'), th = el('th', '', g.title, el('span', '', g.about));
     th.colSpan = 3; b.append(el('tr', '', th));
@@ -101,9 +134,11 @@ fetch('/token.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ mint, 
 try {
   ({ rel, chain } = await facts());
   rel.bytes = rel.pieces.reduce((s, p) => s + p.bytes, 0);
-  $('n1').textContent = num(total()); $('n2').textContent = num(rel.transactions);
+  $('n1').textContent = num(total()); $('n2').textContent = num(chain && chain.transactions || rel.transactions);
   const last = { n: rel.pieces.length, name: 'manifest.json', group: 'front', part: 1, parts: 1, bytes: chain && chain.manifest_bytes || 0, sha256: chain && chain.manifest_sha256 };
-  grid = slab($('cells'), [...rel.pieces, last], detail);
+  total_bytes = rel.bytes + last.bytes;
+  $('f-bytes').firstChild.textContent = num(total_bytes) + ' bytes'; $('f-tx').textContent = `in ${chain && chain.manifest ? '' : 'about '}${num(chain && chain.transactions || rel.transactions)} transactions`;
+  pieces(last);
   table();
   if (chain) {
     rpc = reader(chain);

@@ -2,6 +2,7 @@
 //
 //   node tools/send.js --cluster devnet            what it would do and what it costs, sends nothing
 //   node tools/send.js --cluster devnet --go       sends it
+//   node tools/send.js --cluster devnet --try      sends one small piece and reads it back, as a first test
 //
 //   --key wallet.json   --rpc https://...   --rps 3.8   --fee 0 (priority fee, lamports a transaction)
 //
@@ -11,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
-import { Rpc, frame, DATA, INDEX, NOOP, unb58, pool } from '../site/chain.js';
+import { Rpc, frame, DATA, INDEX, NOOP, unb58, pool, readPiece } from '../site/chain.js';
 import { ROOT, PART, makeModel, release, releaseAddress, manifest, sha, count } from './layout.js';
 import { loadKey, buildTx } from './tx.js';
 
@@ -73,8 +74,10 @@ console.log(`
   time           about ${Math.ceil(left / rps / 60)} min at ${rps} a second
   release        ${addr}
 `);
-if (!has('go')) { console.log('Nothing was sent. Add --go to send.'); process.exit(0); }
-if (have < cost + 900000) stop('The wallet needs about ' + SOL(cost + 900000) + '. Nothing was sent.');
+const small = rel.pieces.find((p) => p.name === 'canon/01-solana.txt'), need = (has('try') ? count(small.bytes) * (5000 + fee) : cost) + 900000;
+if (!has('go') && !has('try')) { console.log('Nothing was sent. Add --try to test with one small piece, --go to send all.'); process.exit(0); }
+if (have < need) stop('The wallet needs about ' + SOL(need) + '. Nothing was sent.');
+if (has('try')) console.log(`Test: ${count(small.bytes)} transactions, ${SOL(count(small.bytes) * (5000 + fee))}. They count towards the whole.\n`);
 if (cluster === 'mainnet' && !has('yes')) {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const a = await rl.question('This spends real SOL and cannot be undone. Type MAINNET to go on: ');
@@ -174,6 +177,13 @@ async function piece(n, bytes) {
 }
 
 try {
+  if (has('try')) {
+    const id = await piece(small.n, rel.body.get(small.n));
+    console.log('\n\nSent. Reading it back ...');
+    await readPiece(rpc, id, small);
+    console.log(`It matches its SHA-256. The test passed.\n\n  https://explorer.solana.com/tx/${id}${cluster === 'mainnet' ? '' : '?cluster=' + cluster}\n\nSend the rest with --go.`);
+    process.exit(0);
+  }
   await pool(rel.pieces, 6, async (p) => { ids[p.n] = await piece(p.n, rel.body.get(p.n)); });
   const list = manifest(rel, ids, { cluster, publisher: key.address }), id = await piece(rel.pieces.length, list);
   quit = true;

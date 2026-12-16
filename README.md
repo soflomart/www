@@ -37,8 +37,9 @@ Node.js 20 или новее (https://nodejs.org). Больше ничего с�
 
 Отправь на адрес кошелька 0,11 SOL (расход около 0,095 SOL) и запусти:
 
-    node tools/send.js --cluster mainnet
-    node tools/send.js --cluster mainnet --go
+    node tools/send.js --cluster mainnet          план, ничего не отправляет
+    node tools/send.js --cluster mainnet --try    проба: 2 транзакции, чтение обратно
+    node tools/send.js --cluster mainnet --go     всё остальное
 
 Перед отправкой скрипт попросит набрать MAINNET. Отменить запись нельзя. Если сеть загружена, добавь приоритетную комиссию: `--fee 1000` прибавит 1000 лампортов к каждой транзакции, всего около 0,019 SOL.
 

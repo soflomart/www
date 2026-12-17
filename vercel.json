@@ -35,7 +35,7 @@
   "functions": {
     "api/chain.js": {
       "maxDuration": 30,
-      "includeFiles": "site/chain.json"
+      "includeFiles": "site/{chain,token}.json"
     }
   }
 }

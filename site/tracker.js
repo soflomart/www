@@ -129,6 +129,13 @@ fetch('/token.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ mint, 
   $('fees').textContent = fees; $('fees').href = explorer('address', fees, 'mainnet');
   $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(mint); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy it by hand'; } setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000); });
   $('token').hidden = false;
+  const look = async () => {            // the page notices the launch by itself
+    const live = await fetch('/api/chain?m=mint').then((r) => r.json()).then((j) => !!j.result && j.result.mint === mint && j.result.live, () => false);
+    if (!live) return setTimeout(look, document.hidden ? 60000 : 15000);
+    $('tstate').textContent = 'Live on Solana'; $('pump').hidden = false;
+    $('twarn').textContent = 'This is the only address of the SROK token. Anything else with the name is fake.';
+  };
+  look();
 }).catch(() => {});
 
 try {

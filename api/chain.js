@@ -1,9 +1,12 @@
 // Reads three things from Solana for the tracker, so that browsers the public server turns away can follow along:
 //   ?m=slot   the newest slot      ?m=sigs[&before=]   the index transactions of this release     ?m=tx&s=SIGNATURE   one of them
+//   ?m=mint  whether the token in site/token.json exists yet
 // It answers for this release only, reads only, and the answers are cached for every visitor.
 import fs from 'node:fs';
 
 const chain = JSON.parse(fs.readFileSync(new URL('../site/chain.json', import.meta.url), 'utf8'));
+const { mint } = JSON.parse(fs.readFileSync(new URL('../site/token.json', import.meta.url), 'utf8'));
+const TOKENS = ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
 const URLS = { mainnet: 'https://api.mainnet.solana.com', devnet: 'https://api.devnet.solana.com' };
 const url = process.env.SOLANA_RPC || URLS[chain.cluster];
 
@@ -25,6 +28,10 @@ export default async function handler(req, res) {
   if (s && !/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(s)) return send(400, { error: 'not a signature' });
   try {
     if (m === 'slot') return send(200, { result: await rpc('getSlot', [{ commitment: 'confirmed' }]) }, 5);
+    if (m === 'mint') {
+      const a = mint && (await rpc('getAccountInfo', [mint, { encoding: 'base64', commitment: 'confirmed' }])).value;
+      return send(200, { result: { mint, live: !!a && TOKENS.includes(a.owner) } }, 10);
+    }
     if (m === 'sigs') {
       const l = await rpc('getSignaturesForAddress', [chain.release, { limit: 1000, commitment: 'confirmed', ...(s ? { before: s } : {}) }]);
       return send(200, { result: l.map((x) => ({ signature: x.signature, slot: x.slot, err: x.err ? 1 : null })) }, 10);

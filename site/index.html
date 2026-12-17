@@ -28,7 +28,7 @@
 <main class="wrap">
   <section class="hero">
     <div class="pitch">
-      <h1>A language model that lives in Solana transactions</h1>
+      <h1>SROK, a language model on Solana</h1>
       <p>134 million weights, the code that runs them and the texts behind them, cut into <span id="n1">346</span> pieces. Each piece has a hash, and one signature leads to all of them. The model runs in your browser, not on a server.</p>
       <div class="acts"><a class="btn" href="/ask">Ask SROK</a></div>
     </div>
@@ -61,7 +61,7 @@
 
   <section class="panel facts" aria-label="SROK in numbers">
     <dl>
-      <div><dt>Model</dt><dd>SmolLM2-135M-Instruct<small>by Hugging Face, Apache 2.0</small></dd></div>
+      <div><dt>Model</dt><dd>SROK<small>Runs in your browser</small></dd></div>
       <div><dt>Weights</dt><dd>134,515,008<small>in 30 layers, 4.2 bits each</small></dd></div>
       <div><dt>On chain</dt><dd id="f-bytes">72,194,183 bytes<small id="f-tx">in about 19,000 transactions</small></dd></div>
       <div><dt>Runs on</dt><dd>Your device<small>WebAssembly, no server, no account</small></dd></div>
@@ -88,7 +88,7 @@
     </ol>
   </section>
   <section class="two">
-    <div><h2>What is inside</h2><p style="margin-top:14px">The model is SmolLM2-135M-Instruct by Hugging Face, packed to 4.2 bits a weight. It is small and often wrong, so SROK looks things up in its own texts and shows you the source.</p></div>
+    <div><h2>What is inside</h2><p style="margin-top:14px">SROK packages a compact language model, a browser runtime and a collection of texts about Solana. The weights are packed to 4.2 bits each. When an answer draws on the collection, SROK shows you the source.</p></div>
     <div style="overflow-x:auto"><table id="files"><thead><tr><th scope="col">File</th><th scope="col" class="r">Bytes</th><th scope="col" class="r">Pieces on chain</th></tr></thead></table></div>
   </section>
   <section class="two one-col">
@@ -100,8 +100,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <p>The idea follows <a href="https://brok.agenc.ag/" target="_blank" rel="noopener noreferrer">Brok</a>, the language model that Tetsuo and Boob Lazar of AgenC put on Bitcoin. SROK is a separate project. It is not made or endorsed by them, by Hugging Face or by the Solana Foundation.</p>
-  <p>Code and weights: Apache License 2.0. <a href="/files/SPEC.txt">Spec</a>, <a href="/files/STATEMENT.txt">statement</a>, <a href="/files/NOTICE.txt">notice</a>.</p>
+  <p><a href="/files/SPEC.txt">Technical spec</a> · <a href="/files/LICENSE.txt">License</a> · <a href="/files/NOTICE.txt">Attribution</a></p>
 </footer>
 <script type="module" src="/tracker.js"></script>
 </body>

@@ -35,6 +35,12 @@ p{margin:0;max-width:66ch}
 .btn.quiet{background:#221c36;color:var(--ink)}
 .btn.quiet:hover{background:#322a4e}
 
+.credits{padding:14px 0;border-block:1px solid var(--line);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.credits dl{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0}
+.credits dl>div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.credits dt{color:var(--soft)}
+.credits dd{margin:0;color:var(--ink)}
+
 /* panels: one corner cut on the slant of the logo */
 .panel{background:var(--panel);padding:30px 34px 32px;margin-top:22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
 .status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 56px;align-items:center}

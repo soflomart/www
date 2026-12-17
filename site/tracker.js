@@ -132,6 +132,7 @@ fetch('/token.json', { cache: 'no-cache' }).then((r) => r.json()).then(({ mint, 
   const look = async () => {            // the page notices the launch by itself
     const live = await fetch('/api/chain?m=mint').then((r) => r.json()).then((j) => !!j.result && j.result.mint === mint && j.result.live, () => false);
     if (!live) return setTimeout(look, document.hidden ? 60000 : 15000);
+    $('token-live').hidden = false;
     $('tstate').textContent = 'Live on Solana'; $('pump').hidden = false;
     $('twarn').textContent = 'This is the only address of the SROK token. Anything else with the name is fake.';
   };
